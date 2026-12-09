@@ -165,9 +165,10 @@ details.teoria ol{padding-left:20px;max-width:80ch}details.teoria li{margin-bott
       <li><b>Lee lo que tiene el perfume.</b> Junta los acordes del PDF con cada nota de la pirámide (salida, corazón y fondo) y clasifica cada nota: salida fresca, aromáticas, frutas, flores, flores blancas, maderas, almizcles, especias cálidas, dulces, ámbar, pachulí, resinas, musgos y cuero/oud. También mira si la gente lo usa más de día o de noche, y en verano o en invierno.</li>
       <li><b>Potencia (de 0 a 10).</b> Lo dulce (vainilla, tonka, caramelo, praliné), el ámbar y el ambroxan, el oud, el cuero, el pachulí y las resinas saturan. Con mucha esencia el olor se queda pegado a la piel, se pone turbio y empalagoso, y no se expresa. Por eso, cuanto más potente, menos esencia: de 15 g en los frescos hasta 9 g en los más pesados. Se calibró con el Tribeca: con 15 g no se expresaba y con 10 g sí.</li>
       <li><b>Salida.</b> Los cítricos, acuáticos, notas verdes y aromáticas se evaporan en minutos. Necesitan toda la esencia y poco fijador. Que un fresco dure 3 a 5 horas en la piel es normal.</li>
-      <li><b>Fijador.</b> El Galaxolide es un almizcle. Va en proporción a la esencia, a 1 gota por cada 3 g. Se baja en tres casos:
+      <li><b>Fijador.</b> El Galaxolide es un almizcle. Va en proporción a la esencia, a 1 gota por cada 3 g. Se baja en cuatro casos:
         <ul>
           <li>Si el perfume ya trae almizcle: si no, queda plano y mucha gente deja de olerlo.</li>
+          <li>Si trae ambroxan, amberwood o ámbar gris (Baccarat, Another 13, Tribeca, Sauvage): se fijan solos y se comportan como un almizcle. Con más fijador se aplanan y no explotan.</li>
           <li>Si es muy fresco: le tapa la salida.</li>
           <li>Si es muy pesado: ya se fija solo.</li>
         </ul></li>
@@ -204,9 +205,9 @@ const yLista=l=>l.length>1?l.slice(0,-1).join(', ')+' y '+l[l.length-1]:l[0]||''
 // 15 g de esencia, 5 gotas de fijador (Galaxolide) y base hasta llenar. 'minima' = lo menos que se pone.
 const CASA={"esencia": 15, "gotas": 5, "minima": 9};
 // Recetas que ya probaste con tus frascos: mandan sobre el cálculo. Se ponen en crear_receta.py.
-const PROBADOS={"E113": {"esencia": 10, "nota": "Tribeca: con 15 g no se expresaba (nota en la hoja, Cultivo 2). Va con 9-10 g."}};
+const PROBADOS={"E113": {"esencia": 10, "nota": "Tribeca: con 15 g no se expresaba (nota en la hoja, Cultivo 2). Va con 9-10 g."}, "E162": {"no": [15, 5], "nota": "Another 13: con 15 g y 5 gotas no explotaba."}, "E87": {"no": [15, 5], "nota": "Baccarat Rouge 540: con 15 g y 5 gotas no explotaba."}};
 // Calibración del modelo (la pone crear_receta.py).
-const CAL={"wAc": 0.5, "wNo": 0.35, "wEp": 0.15, "k": 10.7, "s0": 0.25};
+const CAL={"wAc": 0.5, "wNo": 0.35, "wEp": 0.15, "k": 10.7, "s0": 0.25, "kGri": 9};
 // Pesos para pasar de gramos a mililitros.
 const DENS_ESENCIA=.95, DENS_BASE=.80, ML_GOTA=.05;
 
@@ -230,7 +231,8 @@ const PISO={CIT:[1,0,0],FRE:[.8,.2,0],ARO:[.5,.5,0],FRU:[.4,.6,0],FLO:[.1,.8,.1]
 const CLASES={
   osc:{n:'Cuero, oud, tabaco, humo',imp:1,vol:0,tur:.3,col:'#5a3b2e'},
   gou:{n:'Dulces (vainilla, tonka, caramelo)',imp:1,vol:0,tur:.5,col:'#c98b4a'},
-  amb:{n:'Ámbar y ambroxan',imp:.9,vol:0,tur:.2,col:'#d86842'},
+  gri:{n:'Ambroxan y ámbar gris',imp:1,vol:0,tur:.1,gri:1,col:'#c9a36b'},
+  amb:{n:'Ámbar',imp:.9,vol:0,tur:.2,col:'#d86842'},
   res:{n:'Resinas y bálsamos',imp:.8,vol:0,tur:1,col:'#8a5a3c'},
   pat:{n:'Pachulí',imp:.8,vol:0,tur:.3,col:'#6b5a3a'},
   esp:{n:'Especias cálidas',imp:.6,vol:.2,tur:0,col:'#b85c38'},
@@ -243,13 +245,15 @@ const CLASES={
   aro:{n:'Aromáticas y pimientas',imp:.2,vol:.6,tur:0,col:'#67b6a5'},
   fug:{n:'Salida fresca (cítricos, acuáticos, verdes)',imp:0,vol:1,tur:0,col:'#e8e05a'},
   otr:{n:'Otras',imp:.3,vol:.3,tur:0,col:'#d6d0c4'}};
-const POTENTES=['osc','gou','amb','res','pat'];
+const POTENTES=['osc','gou','gri','amb','res','pat'];
 // El orden importa: la primera que coincide gana («hoja de tabaco» es tabaco, no hoja verde).
 const MATERIAL=[
   ['osc',/\boud\b|agar|cuero|\bante\b|gamuza|tabaco|humo|ahumad|abedul|castoreo|civeta|animal/],
   ['res',/incienso|olibano|mirra|opoponaco|ladano|laudano|labdano|benjui|estoraque|balsam|elemi|almaciga|resina|copaiba|tolu|styrax|gurjun|calamo/],
   ['gou',/vainilla|tonka|cumarina|caramelo|prali|toffee|azucar|miel|merengue|crema|creme|brulee|cupcake|chocolate|cacao|cafe|capuchino|datil|confitad|gourmand|leche|lacton|\bron\b|conac|whisky|licor|galleta|avellana|almendra|castana|nuez\b|nueces|frutos secos|pistacho|macadamia|malvavisco|chicle|sorbete|dulce|cera de abeja/],
-  ['amb',/ambar|ambrox|ambrofix|amberwood|cetalox|ambreine|orcanox/],
+  // El ambroxan y sus parientes: se fijan solos y se comportan como un almizcle (mucha gente deja de olerlos).
+  ['gri',/ambrox|ambrofix|amberwood|cetalox|ambreine|orcanox|ambermax|ambar gris|ambergris/],
+  ['amb',/ambar/],
   ['alm',/almizcle|musk|ambreta|cashmeran|cachemira|atalcad|heliotropo|talco/],
   ['pat',/pachuli|akigalawood/],
   ['esp',/canela|clavo|azafran|nuez moscada|casia|pimienta de jamaica|especia|anis estrellado|regaliz|pimenton|comino|curcuma/],
@@ -266,10 +270,10 @@ const NOTAS={};
 function leerNotas(k){
   if(NOTAS[k])return NOTAS[k];
   const n=(FICHAS[k]||{}).notes||{},pisos=n.todas?[['todas',n.todas,1]]:[['salida',n.salida,.7],['corazon',n.corazon,1],['fondo',n.fondo,1.3]];
-  let wi=0,imp=0,vol=0,tur=0,mus=0,cnt=0;const lista=[];
+  let wi=0,imp=0,vol=0,tur=0,mus=0,gri=0,cnt=0;const lista=[];
   pisos.forEach(([p,t,w])=>partir(t).forEach(x=>{const c=claseNota(x),C=CLASES[c];
-    lista.push({nota:x,c,piso:p});wi+=w;imp+=w*C.imp;vol+=C.vol;tur+=C.tur;mus+=(C.mus||0)*(p=='salida'?.6:1);cnt++}));
-  return NOTAS[k]={lista,imp:wi?imp/wi:.35,vol:cnt?vol/cnt:.3,tur:cnt?tur/cnt:0,mus:cnt?mus/cnt:0,cnt};
+    lista.push({nota:x,c,piso:p});wi+=w;imp+=w*C.imp;vol+=C.vol;tur+=C.tur;mus+=(C.mus||0)*(p=='salida'?.6:1);gri+=(C.gri||0)*(p=='salida'?.6:1);cnt++}));
+  return NOTAS[k]={lista,imp:wi?imp/wi:.35,vol:cnt?vol/cnt:.3,tur:cnt?tur/cnt:0,mus:cnt?mus/cnt:0,gri:cnt?gri/cnt:0,cnt};
 }
 // Cuándo se usa (votos): invierno/otoño y noche = perfume más fuerte. 0 = verano de día, 1 = invierno de noche.
 function epoca(k){const w=(FICHAS[k]||{}).when;if(!w)return .5;const v=Object.fromEntries(w.map(x=>[x[0],x[1]]));
@@ -315,9 +319,9 @@ function modelo(k){
   const reposo=cl(Math.round(7+14*P.S+4*P.N.tur),7,21);
   return MODELO[k]={es,go,reposo};
 }
-// Fijador: 1 gota por cada 3 g de esencia, menos si ya es almizclado, muy fresco o muy pesado.
+// Fijador: 1 gota por cada 3 g de esencia, menos si ya es almizclado, trae ambroxan, es muy fresco o muy pesado.
 function gotasPara(P,es){
-  let go=CASA.gotas*es/CASA.esencia-12*Math.max(0,P.Mx-.08)-6*Math.max(0,P.V-.35)-6*Math.max(0,P.S-.5);
+  let go=CASA.gotas*es/CASA.esencia-12*Math.max(0,P.Mx-.08)-CAL.kGri*P.N.gri-6*Math.max(0,P.V-.35)-6*Math.max(0,P.S-.5);
   go=Math.round(go);
   if(P.tipo=='alm')go=Math.min(go,P.Mx>=.35?1:2);  // los almizclados nunca pasan de 2 gotas
   return cl(go,P.Mx>=.25?0:1,CASA.gotas);
@@ -332,7 +336,7 @@ const fechaCorta=f=>{const [y,m,d]=f.split('-');return `${d}/${m}/${y}`};
 // Receta "real" de un perfume ya probado: la tuya (si la hay) o la de PROBADOS.
 function probada(k){
   const u=ultima(k);if(u)return {es:u.nes,go:u.ngo,de:'mia',fecha:u.f};
-  const p=PROBADOS[k];if(p)return {es:p.esencia??modelo(k).es,go:p.gotas??null,de:'probado',nota:p.nota};
+  const p=PROBADOS[k];if(p&&(p.esencia!=null||p.gotas!=null))return {es:p.esencia??modelo(k).es,go:p.gotas??null,de:'probado',nota:p.nota};
   return null;
 }
 // Qué tan parecidos son dos perfumes (0 a 1), por sus acordes.
@@ -355,6 +359,8 @@ function receta(k){
     let go=gotasPara(P,es);if(R.go!=null)go=cl(Math.round(go+(R.go-gotasPara(perfil(mejor.r),R.es))*w),0,CASA.gotas+1);
     if(es!=M.es||go!=M.go)return {...M,es,go,fuente:{de:'parecido',ref:mejor.r,sim:mejor.s,es:R.es}};
   }
+  // Lo hiciste con la receta de siempre y no salió bien, pero todavía no sabes con cuánto queda: manda el cálculo.
+  const p=PROBADOS[k];if(p&&p.no)return {...M,fuente:{de:'fallo',no:p.no,nota:p.nota}};
   return {...M,fuente:null};
 }
 
@@ -426,6 +432,7 @@ const st={a:'',ml:30,n:1,es:null,go:null,tipo:'',genero:'todos',seccion:'',todos
 const fuenteTxt=(R,corto)=>{const f=R.fuente;if(!f)return '';
   if(f.de=='mia')return corto?'tu receta':`Tu receta, de tu prueba del ${fechaCorta(f.fecha)}`;
   if(f.de=='probado')return corto?'probado':'Probado por ti';
+  if(f.de=='fallo')return corto?`con ${f.no[0]} g no explotaba`:`Lo hiciste con ${f.no[0]} g y ${f.no[1]} gotas y no explotaba`;
   return corto?`≈ ${BY[f.ref][1]}`:`Corregida porque se parece a ${BY[f.ref][1]} (${Math.round(f.sim*100)} %), que ya probaste con ${fmt(f.es)} g`};
 const tags=c=>{const p=BY[c];return `<div class="tags"><span class="code">${c}</span><span class="tag ${p[3]=='H'?'h':'m'}">${gen(c)}</span><span class="tag t">${TIPOS[perfil(c).tipo].n}</span><span class="tag f">${esc(p[4])}</span></div>`};
 const picker=()=>`<span class="label">Perfume</span><div class="pick"><input type="search" data-slot="a" placeholder="Nombre, marca o código (ej. E44)" autocomplete="off"><div class="opts" id="opts-a"></div></div>`;
@@ -466,6 +473,7 @@ function porques(k,R,es,go){
   if(f&&f.de=='probado'&&f.nota)L.push(`<b>Probado por ti:</b> ${esc(f.nota)}`);
   if(f&&f.de=='mia')L.push(`<b>${fuenteTxt(R)}.</b> Manda sobre el cálculo.`);
   if(f&&f.de=='parecido')L.push(`<b>${fuenteTxt(R)}.</b> Le pasé la misma corrección.`);
+  if(f&&f.de=='fallo')L.push(`<b>${fuenteTxt(R)}.</b> Esta receta tiene ${fmt(f.no[0]-es)} g menos de esencia y ${f.no[1]-go} ${pl(f.no[1]-go,'gota')} menos de fijador. Cuando la pruebes, dile abajo cómo salió y queda guardada.`);
   const pot=notasDe(P,POTENTES),fug=notasDe(P,['fug','aro']),alm=notasDe(P,['alm']);
   if(es<CASA.esencia)L.push(`<b>${fmt(es)} g de esencia en vez de ${CASA.esencia}:</b> potencia ${pc(P.S)} de 10${pot.length?`, por ${yLista(pot)}`:''}. Esas materias saturan: con más esencia se queda pegada a la piel, turbia y empalagosa; con menos, se expande.`);
   else L.push(`<b>${fmt(es)} g de esencia, toda la de la casa:</b> potencia ${pc(P.S)} de 10. ${fug.length?`Lo que lo define es ${yLista(fug.slice(0,4))}, que se evapora rápido y necesita toda la esencia para sentirse.`:'No trae materias que saturen.'}`);
@@ -473,6 +481,8 @@ function porques(k,R,es,go){
   if(go<prop){
     const r=[];
     if(P.Mx>.12)r.push(`ya trae almizcle${alm.length?` (${yLista(alm.slice(0,3))})`:''} y el Galaxolide suma más de lo mismo: queda plano y se deja de oler`);
+    const gri=notasDe(P,['gri'],3);
+    if(P.N.gri>=.06)r.push(`trae ${yLista(gri)}, que se fija solo y se comporta como un almizcle: con más fijador se aplana y no explota`);
     if(P.V>.38)r.push(`tiene mucha salida fresca (${pc(P.V)} de 10) y el fijador la tapa`);
     if(P.S>.52)r.push('es tan potente que se fija solo');
     L.push(`<b>${go} ${pl(go,'gota')} de fijador${prop!=go?` en vez de ${prop}`:''}:</b> ${r.join('; ')||'no necesita más'}.`);
@@ -482,7 +492,7 @@ function porques(k,R,es,go){
 }
 function materiales(k){
   const P=perfil(k),g={};P.N.lista.forEach(x=>(g[x.c]=g[x.c]||[]).push(x.nota));
-  const orden=['fug','aro','fru','flo','flb','mad','alm','esp','mus','pat','res','amb','gou','osc','otr'].filter(c=>g[c]);
+  const orden=['fug','aro','fru','flo','flb','mad','alm','esp','mus','pat','res','amb','gri','gou','osc','otr'].filter(c=>g[c]);
   if(!orden.length)return '<p class="sin">Sin notas.</p>';
   return `<div class="mats">${orden.map(c=>`<div class="mat"><b><i style="background:${CLASES[c].col}"></i>${CLASES[c].n}</b><span>${esc(unicos(g[c]).join(', '))}</span></div>`).join('')}</div>
     <p class="leyenda">De arriba a abajo: de lo que se evapora primero a lo más potente. Lo de abajo es lo que obliga a bajar la esencia.</p>`;

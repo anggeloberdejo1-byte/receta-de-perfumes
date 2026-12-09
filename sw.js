@@ -1,6 +1,6 @@
 // Receta Arpeggio — service worker: guarda la página para abrirla sin internet.
 // crear_receta.py cambia VERSION cada vez que cambia la página, así el celular baja lo nuevo.
-const VERSION = '594c52f690';
+const VERSION = '9366a9c8c9';
 const BASE = 'receta-' + VERSION;
 const FUENTES = 'receta-fuentes';
 
