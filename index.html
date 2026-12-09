@@ -124,21 +124,58 @@ h1{font-family:var(--display);font-weight:500;font-size:44px;line-height:1.05;ma
 .sc em{font-style:normal;font-size:12px;color:var(--ink);background:var(--tint);padding:1px 8px;margin-top:2px}
 .copiar{margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .copiar span{font-size:13px;color:var(--muted)}
+/* Medidores, materiales, diagnóstico y teoría */
+.medidores{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.med{min-width:120px}.med span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#a9a397}
+.med .trk{height:6px;background:#3a362f;margin-top:4px;border-radius:3px}.med .fill{background:var(--accent-soft)}
+.fuente{display:inline-block;margin-top:8px;font-size:12px;color:#1a1814;background:var(--accent-soft);padding:2px 8px;font-weight:500}
+.mats{display:grid;gap:9px;max-width:760px}
+.mat{display:grid;grid-template-columns:190px 1fr;gap:12px;align-items:baseline;font-size:14px}
+.mat b{font-weight:500}.mat span{color:var(--muted)}
+.mat i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.diag{border:1px solid var(--ink);padding:18px}
+.diag .fila2{display:flex;gap:18px;flex-wrap:wrap}
+.sintomas{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 6px}
+.res-diag{background:var(--tint);padding:14px 16px;margin-top:14px}
+.res-diag ul{margin:6px 0 10px;padding-left:18px}.res-diag li{margin-bottom:6px}.res-diag b{font-weight:500}
+.prox{font-family:var(--display);font-size:30px;line-height:1.1}
+.hist{margin:14px 0 0;padding:0;list-style:none;font-size:13.5px}
+.hist li{border-top:1px solid var(--line);padding:8px 0;display:flex;justify-content:space-between;gap:10px}
+.hist button,.mini{all:unset;cursor:pointer;color:var(--muted);text-decoration:underline;font-size:12px}
+details.teoria{margin-top:44px;border-top:1px solid var(--line);padding-top:18px}
+details.teoria summary{cursor:pointer;font-family:var(--display);font-size:26px;font-weight:500}
+details.teoria ol{padding-left:20px;max-width:80ch}details.teoria li{margin-bottom:10px}details.teoria b{font-weight:500}
 @media (max-width:900px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.receta{grid-template-columns:minmax(0,1fr)}.slots{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.dos{grid-template-columns:minmax(0,1fr);gap:14px}.tres .n{font-size:32px}.bar{grid-template-columns:90px 1fr 56px}.piso div{grid-template-columns:90px 1fr}.acc div{font-size:12px;min-width:0}}
+@media (max-width:640px){.dos{grid-template-columns:minmax(0,1fr);gap:14px}.tres .n{font-size:32px}.bar{grid-template-columns:90px 1fr 56px}.piso div{grid-template-columns:90px 1fr}.acc div{font-size:12px;min-width:0}.mat{grid-template-columns:1fr;gap:2px}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><div class="marca"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAAIHUlEQVR4nO2bTUwTXRfH585MaSnYkbbQCIJobUAp0cSoKCCyMCpuSIgxLjAaE9O4Uhd+xMSPvboyLk1wIQsjRk1MMIJK0CoSQoiRPCCagkXThpby0ZR2Zu6bzIk3fSmd9k0G2j7v/a2gc+bO3P+ce869584wDIVCoVAoFAqFQqFQKBQKhUKhUCgUSi6AMnz5vyQzwArwB/N/IhBCiGVZhJCskOZZHMchhDDGsiyvpVhrKhDHcQzDSJJEfjEYDMXFxaWlpUajMdE+Go3OzMz4/f5AIBAvCs/zkiStjUxrJBDHceTJWyyW/fv3NzQ07Nq1y263l5SUrKgOIEnS/Pz8r1+/xsbGPn369P79+8HBQfC7+DZzGIQQOA7DMAcPHnz06NGfP3/wfyPLspSEZZYY45GRkWvXrm3YsIG0z+Qu6O/dNzY2vn79mnRSkqRYLCaKoiRJ4AXJgDglSZIoirFYjBj7/f4rV66A9CzLMrkIq9y3Tqe7d+8e0UUURXVFUgLiwt+9vb3gSrmnEavccVFRUU9PD5EGa4csy9FoFGM8OjqaexohJZEXFha63W6MMfREvbegICHl0AOgZbfbrdfrYerA5AScEhqePHmSUh1Zlsl4SQSUSkej69evk+tqi/aScxwnSdKZM2cePnwYi8V0Ol0yS1mWYVzIsuzxeLxebzgc5jjOaDTabLaysjK9Xh9vlqwRhmECgYDD4ZidnYXJJJO1IAWTyeT1emHgJHvycMjv99+4ccPpdBoMhvh29Hq93W4/f/78xMQEMVZxNIxxW1sbzCGZbIZX7u/s2bPkvlXU+fjx46ZNm8i5LMtyHLcslFgslv7+fnWNIP3fvXs3BwRilbHQ3d0ty3IygSAAe73e4uJimAckxlcI83l5eQzDlJeXz87OwoRIxYOeP3++SmFIM5DSyaKiopmZGbKqXPGBY4wvXrwI6qi3CR7R0dFBTkwmUF9f32oke1Zzgex2u8lkggQkrgTDMOFw+NmzZwih+IWrSrODg4MpzcB3NI/QWo5YlmVlWXY4HCkDwfT09OTkJDz/lM1ijIPBYKaWXVoKJCsZd2hoyOVyiaK4Yn8wxhzHQY5LJyVDMALFM5K/tRfoH4V07NU7DGUAiM1Hjx79N3hQYn0jGZDLyL/Q8/jyK+gCAevChQvHjx+XZTmrM5SGkFHD8zwUUlc0s1qtbW1tb968UUmI8Vnsw4cPq+FlfEbq0FjpMzman58vCEJJSYnNZtuyZUtVVdXOnTtra2utVmvKpcZqs+oCsQqQ9eEXQRC2bt26bdu26upqh8NRUVFRWlpqNpsLCwuXnQunZHZk8avtNZIybzYYDPv27Wtubq6vr6+pqbHZbCueQvY54NxsCDqrJRBSUrgkSeXl5S6X68SJE3a7Pd4A1lbx4Zm427KmINDkUj0sJdAZlmWvXr0KOzak9JN+yRWymEq1aG2CtPYg5RbNZnN3dzdZfKWse5GyfKKIoVDo7du3KrkslwRCCcXWlBk6mY8Eg8H+/v7bt29XVla2traq1E9yKc2zSlR+8OBBXV1dOuVEEoanp6d//Pjx8+fPHwrj4+MTExM+nw+ONjY2MhmC17zY2tLS0t7eLopiOsXWnp6ely9f9vX1jY2NLS4uLjNDCOn1enBDJkNovBZDCN28eZOkp2RmLMsODAxcunQJxgUAM0k4kUQciEdM5uC1rXXs2LFj9+7dKrM7SZI4juvt7T127FgkEoG8nji3Xn6XmSukaja5YJUh09TUpFIGg+nM7OzsqVOnIpGITqeDXJ7yHQSz2ZypcofGs6+amhqVo5IkIYRevHjh9Xp5no/FYum0iRAqKytjMoRmAmHl8UJP1HPt0NBQ+skYnMvpdGZqjqOxQAUFBSo20MOFhYU0BwvLshjjkpKSurq6TO2+r+klsaJLUVFRmr7AcRzG+PTp04IgJKvh5oxASLn7ubm5lDYHDhxQnwcAEKTKy8svX76cwZKQxgJNTU2ppBuoMR85cgTm2Xl5eWQrlQDTa47jRFG0Wq1Pnz61WCzpjK9sX4XxylTl3LlzKjt8ZAd5cnJyz5496g02NTWNjo6m3Jgna7HPnz9ntUys8oSrqqriX5RbETgajUY7OjpaW1sdDocgCPn5+Uaj0Ww219bWtre3d3V1xXdeHVBweHgY7iTbNXr37p3Kxny8RkA0GvX7/R6PZ2pqKhAIxB8ivqOyMU/MxsfHYS8/ewXilOXFoUOH1EcZ6TOUfhIPwQ41USRlgQ0MfD6fIAhZLRDzV6PHjx+n8+ZdvHfAS7+JnkKcaHFxUV2gpaWlzZs3Z/vLikhJQ4IgDA8Pp69Rsm6DG4qiePLkyVevXqmEJNCovr5e810QjcXGSoIPhUItLS0DAwM6nY70Kv0WIIQhhHie//79++HDhzs7O3///p2y6rp9+/ZsH2IAOLnRaLx//z4ZI1BdheCyDFKQjneQUCh0586d9evXg1O4XK6UTtfV1ZXxfbR0IYFg7969nZ2dc3Nz6Y+skZGRW7duVVZWQgtQmayurvb5fAFVPB7Pxo0btXUitAYbhwzDVFRUNDc3NzQ0OJ3OiooKk8mUl5cHR5eWloLBoNfr/fbt25cvX9xu99evX2FILvtcRRAEWL4me7GGZdlwOByJRLTsBbPKsMpKIr6EVlBQsG7duoKCAo7jYrHYwsLC/Pz8sl7xPP8/fU22eqxRPGMVVD6Hi3+7AcbaijYpL6R51TEzXxwycb3N7BeXFAqFQqFQKBQKhUKhUCgUCoVCoVAozL+D/wBaTOQJCRnk9AAAAABJRU5ErkJggg==" alt=""><b>ARPEGGIO</b></div><span>Uso interno · no enviar a clientes</span></div></header>
 <main class="wrap">
   <h1>Receta del perfume</h1>
-  <p class="intro">Elige el perfume y te dice cuánta esencia, cuántas gotas de fijador y cuánta base lleva, según lo que tiene adentro: los frescos necesitan que se oiga la salida, los almizclados casi no llevan fijador y las esencias fuertes (dulces, ámbar, oud) van con bastante menos para que se expresen y no queden turbias ni empalagosas.</p>
+  <p class="intro">Elige el perfume y te dice cuánta esencia, cuántas gotas de fijador y cuánta base lleva, según lo que tiene adentro: lee sus acordes y cada nota de la pirámide, mide qué tan potente es, cuánta salida fresca tiene y cuánto almizcle trae, y con eso ajusta la receta. Cuando lo pruebes, dile cómo salió y aprende: corrige ese perfume y los que se le parecen.</p>
   <section class="slots">
     <div class="slot" id="slotA"></div>
     <div class="slot" id="frasco"></div>
   </section>
   <section id="comp"></section>
   <section class="sug" id="sug"></section>
+  <details class="teoria"><summary>Cómo piensa la app (la teoría)</summary>
+    <ol>
+      <li><b>Lee lo que tiene el perfume.</b> Junta los acordes del PDF con cada nota de la pirámide (salida, corazón y fondo) y clasifica cada nota: salida fresca, aromáticas, frutas, flores, flores blancas, maderas, almizcles, especias cálidas, dulces, ámbar, pachulí, resinas, musgos y cuero/oud. También mira si la gente lo usa más de día o de noche, y en verano o en invierno.</li>
+      <li><b>Potencia (de 0 a 10).</b> Lo dulce (vainilla, tonka, caramelo, praliné), el ámbar y el ambroxan, el oud, el cuero, el pachulí y las resinas saturan. Con mucha esencia el olor se queda pegado a la piel, se pone turbio y empalagoso, y no se expresa. Por eso, cuanto más potente, menos esencia: de 15 g en los frescos hasta 9 g en los más pesados. Se calibró con el Tribeca: con 15 g no se expresaba y con 10 g sí.</li>
+      <li><b>Salida.</b> Los cítricos, acuáticos, notas verdes y aromáticas se evaporan en minutos. Necesitan toda la esencia y poco fijador. Que un fresco dure 3 a 5 horas en la piel es normal.</li>
+      <li><b>Fijador.</b> El Galaxolide es un almizcle. Va en proporción a la esencia, a 1 gota por cada 3 g. Se baja en tres casos:
+        <ul>
+          <li>Si el perfume ya trae almizcle: si no, queda plano y mucha gente deja de olerlo.</li>
+          <li>Si es muy fresco: le tapa la salida.</li>
+          <li>Si es muy pesado: ya se fija solo.</li>
+        </ul></li>
+      <li><b>Reposo.</b> De 7 días en los frescos a 21 en los pesados y con resinas. Antes de eso pica el alcohol y la salida no se siente: probarlo antes no sirve para juzgarlo.</li>
+      <li><b>Turbio.</b> Las resinas, los musgos y la vainilla, con mucha esencia, enturbian. Se arregla con 24 a 48 horas en la nevera y filtro de café. Ayuda usar alcohol de perfumería sin agua.</li>
+      <li><b>Aprende de ti.</b> Cuando pruebas un perfume y le dices cómo salió, guarda tu receta corregida y la usa la próxima vez. A los perfumes que se parecen mucho a uno que ya probaste les pasa la misma corrección.</li>
+    </ol>
+  </details>
 </main>
 <script>
 const PERFUMES=[["E3", "360 Red", "Perry Ellis", "H", "Frescos y Cítricos", 1], ["E21", "Swiss Army", "Victorinox", "H", "Frescos y Cítricos", 1], ["E25", "Pour Homme", "Versace", "H", "Frescos y Cítricos", 1], ["E27", "Blanc", "Lacoste", "H", "Frescos y Cítricos", 1], ["E35", "L'Eau d'Issey Sport", "Issey Miyake", "H", "Frescos y Cítricos", 1], ["E38", "Bottled Unlimited", "Hugo Boss", "H", "Frescos y Cítricos", 1], ["E39", "Dark Blue", "Hugo Boss", "H", "Frescos y Cítricos", 1], ["E42", "Pour Homme", "Dolce & Gabbana", "H", "Frescos y Cítricos", 1], ["E44", "Light Blue", "Dolce & Gabbana", "H", "Frescos y Cítricos", 1], ["E51", "Eau de Cartier", "Cartier", "H", "Frescos y Cítricos", 1], ["E53", "212 Men", "Carolina Herrera", "H", "Frescos y Cítricos", 1], ["E56", "212 VIP Men", "Carolina Herrera", "H", "Frescos y Cítricos", 1], ["E63", "Man Extreme", "Bvlgari", "H", "Frescos y Cítricos", 1], ["E78", "King", "Bharara", "H", "Frescos y Cítricos", 1], ["E83", "Scent of Peace", "Bond No. 9", "H", "Frescos y Cítricos", 1], ["E85", "Silver Mountain Water", "Creed", "H", "Frescos y Cítricos", 1], ["E90", "L'Immensité", "Louis Vuitton", "H", "Frescos y Cítricos", 1], ["E92", "Imagination", "Louis Vuitton", "H", "Frescos y Cítricos", 1], ["E100", "Green Irish Tweed", "Creed", "H", "Frescos y Cítricos", 1], ["E104", "Greenwich Village", "Bond No. 9", "H", "Frescos y Cítricos", 1], ["E110", "Sauvage", "Dior", "H", "Frescos y Cítricos", 1], ["E114", "Himalaya", "Creed", "H", "Frescos y Cítricos", 1], ["E116", "Allure Homme Sport", "Chanel", "H", "Frescos y Cítricos", 1], ["E126", "Cactus Garden", "Louis Vuitton", "H", "Frescos y Cítricos", 1], ["E127", "Megaman", "Armaf", "H", "Frescos y Cítricos", 1], ["E131", "Blue Label", "Givenchy", "H", "Frescos y Cítricos", 1], ["E136", "Eros Energy", "Versace", "H", "Frescos y Cítricos", 1], ["E139", "Pacific Chill", "Louis Vuitton", "H", "Frescos y Cítricos", 1], ["E146", "CK IN2U", "Calvin Klein", "H", "Frescos y Cítricos", 1], ["E164", "Orange Marmalade", "Jo Malone", "H", "Frescos y Cítricos", 1], ["E165", "Elysium Pour Homme", "Roja Parfums", "H", "Frescos y Cítricos", 1], ["E172", "Amber Oud Aqua Dubai", "Al Haramain", "H", "Frescos y Cítricos", 1], ["E177", "High Frequency", "Initio", "H", "Frescos y Cítricos", 1], ["E178", "Musk Therapy", "Initio", "H", "Frescos y Cítricos", 1], ["E179", "King Soleil", "Bharara", "H", "Frescos y Cítricos", 1], ["E185", "Blue Talisman", "Ex Nihilo", "H", "Frescos y Cítricos", 1], ["E190", "Polo Sport", "Ralph Lauren", "H", "Frescos y Cítricos", 1], ["E200", "Paris Hilton for Men", "Paris Hilton", "H", "Frescos y Cítricos", 1], ["E203", "Tygar", "Bvlgari", "H", "Frescos y Cítricos", 1], ["E204", "Art of Universe", "Lattafa", "H", "Frescos y Cítricos", 1], ["E212", "Happy for Men", "Clinique", "H", "Frescos y Cítricos", 1], ["E219", "Nitro Pour Homme", "Dumont", "H", "Frescos y Cítricos", 1], ["E226", "Odyssey Aqua", "Armaf", "H", "Frescos y Cítricos", 1], ["E231", "Game of Spades All In", "Jo Milano Paris", "H", "Frescos y Cítricos", 1], ["E232", "Eau Fraîche", "Versace", "H", "Frescos y Cítricos", 1], ["E1", "Polo Blue", "Ralph Lauren", "H", "Acuáticos y Marinos", 1], ["E4", "Invictus", "Paco Rabanne", "H", "Acuáticos y Marinos", 1], ["E13", "Invictus Aqua", "Paco Rabanne", "H", "Acuáticos y Marinos", 1], ["E15", "Invictus Onyx", "Paco Rabanne", "H", "Acuáticos y Marinos", 1], ["E16", "Nautica Voyage", "Nautica", "H", "Acuáticos y Marinos", 1], ["E24", "Dylan Blue", "Versace", "H", "Acuáticos y Marinos", 1], ["E34", "L'Eau d'Issey", "Issey Miyake", "H", "Acuáticos y Marinos", 1], ["E40", "Acqua di Giò", "Giorgio Armani", "H", "Acuáticos y Marinos", 1], ["E41", "Acqua di Giò Profumo", "Giorgio Armani", "H", "Acuáticos y Marinos", 1], ["E66", "Blue Seduction", "Antonio Banderas", "H", "Acuáticos y Marinos", 1], ["E84", "Millésime Impérial", "Creed", "H", "Acuáticos y Marinos", 1], ["E112", "Acqua di Giò Profondo", "Giorgio Armani", "H", "Acuáticos y Marinos", 1], ["E161", "Costa Azzurra Acqua", "Tom Ford", "H", "Acuáticos y Marinos", 1], ["E173", "Hawas Ice", "Rasasi", "H", "Acuáticos y Marinos", 1], ["E181", "Odyssey Bahamas", "Armaf", "H", "Acuáticos y Marinos", 1], ["E192", "Cool Water", "Davidoff", "H", "Acuáticos y Marinos", 1], ["E210", "Legend Spirit", "Montblanc", "H", "Acuáticos y Marinos", 1], ["E236", "King of Seduction", "Antonio Banderas", "H", "Acuáticos y Marinos", 1], ["E5", "Phantom", "Paco Rabanne", "H", "Aromáticos", 1], ["E19", "Legend", "Montblanc", "H", "Aromáticos", 1], ["E20", "Legend Night", "Montblanc", "H", "Aromáticos", 1], ["E28", "Essential", "Lacoste", "H", "Aromáticos", 1], ["E29", "Magnetic", "Lacoste", "H", "Aromáticos", 1], ["E43", "K", "Dolce & Gabbana", "H", "Aromáticos", 1], ["E47", "Bad", "Diesel", "H", "Aromáticos", 1], ["E54", "212 Heroes", "Carolina Herrera", "H", "Aromáticos", 1], ["E57", "212 VIP Black", "Carolina Herrera", "H", "Aromáticos", 1], ["E65", "Azzaro Pour Homme", "Azzaro", "H", "Aromáticos", 1], ["E81", "Bleecker Street", "Bond No. 9", "H", "Aromáticos", 1], ["E99", "Y", "Yves Saint Laurent", "H", "Aromáticos", 1], ["E118", "Eternity for Men", "Calvin Klein", "H", "Aromáticos", 1], ["E124", "Guilty Pour Homme", "Gucci", "H", "Aromáticos", 1], ["E130", "Pour Homme", "Yves Saint Laurent", "H", "Aromáticos", 1], ["E135", "Viking", "Creed", "H", "Aromáticos", 1], ["E141", "Pour Homme Intenso", "Dolce & Gabbana", "H", "Aromáticos", 1], ["E144", "Red", "Lacoste", "H", "Aromáticos", 1], ["E147", "Code", "Giorgio Armani", "H", "Aromáticos", 1], ["E150", "Born in Roma Uomo", "Valentino", "H", "Aromáticos", 1], ["E156", "Bad Boy Cobalt", "Carolina Herrera", "H", "Aromáticos", 1], ["E159", "Torino 21", "Xerjoff", "H", "Aromáticos", 1], ["E206", "Born in Roma Extradose", "Valentino", "H", "Aromáticos", 1], ["E213", "Le Male", "Jean Paul Gaultier", "H", "Aromáticos", 1], ["E215", "Born in Roma Green Stravaganza", "Valentino", "H", "Aromáticos", 1], ["E217", "Invictus Platinum", "Paco Rabanne", "H", "Aromáticos", 1], ["E218", "Man Extreme", "Hugo Boss", "H", "Aromáticos", 1], ["E236B", "Santos", "Cartier", "H", "Aromáticos", 1], ["E18", "Explorer", "Montblanc", "H", "Amaderados y Cuero", 1], ["E26", "Starwalker", "Montblanc", "H", "Amaderados y Cuero", 1], ["E36", "Bottled", "Hugo Boss", "H", "Amaderados y Cuero", 1], ["E37", "Bottled Night", "Hugo Boss", "H", "Amaderados y Cuero", 1], ["E46", "Stronger With You Leather", "Emporio Armani", "H", "Amaderados y Cuero", 1], ["E50", "Bleu de Chanel", "Chanel", "H", "Amaderados y Cuero", 1], ["E64", "Man Wood Essence", "Bvlgari", "H", "Amaderados y Cuero", 1], ["E77", "Club de Nuit Intense", "Armaf", "H", "Amaderados y Cuero", 1], ["E86", "Aventus", "Creed", "H", "Amaderados y Cuero", 1], ["E89", "Santal 33", "Le Labo", "H", "Amaderados y Cuero", 1], ["E93", "Cedrat Boisé", "Mancera", "H", "Amaderados y Cuero", 1], ["E109", "Original Santal", "Creed", "H", "Amaderados y Cuero", 1], ["E111", "Legend Red", "Montblanc", "H", "Amaderados y Cuero", 1], ["E115", "Ombre Leather", "Tom Ford", "H", "Amaderados y Cuero", 1], ["E122", "Fahrenheit", "Dior", "H", "Amaderados y Cuero", 1], ["E132", "Niche", "Bharara", "H", "Amaderados y Cuero", 1], ["E138", "Impact", "Tommy Hilfiger", "H", "Amaderados y Cuero", 1], ["E151", "CH Men", "Carolina Herrera", "H", "Amaderados y Cuero", 1], ["E162", "Another 13", "Le Labo", "H", "Amaderados y Cuero", 1], ["E170", "Game of Spades Royale", "Jo Milano Paris", "H", "Amaderados y Cuero", 1], ["E191", "Arsenal", "Gilles Cantuel", "H", "Amaderados y Cuero", 1], ["E198", "L.12.12 Noir", "Lacoste", "H", "Amaderados y Cuero", 1], ["E202", "Terre d'Hermès", "Hermès", "H", "Amaderados y Cuero", 1], ["E208", "Bal d'Afrique", "Byredo", "H", "Amaderados y Cuero", 1], ["E227", "Bleu de Chanel L'Exclusif", "Chanel", "H", "Amaderados y Cuero", 1], ["E234", "Only the Brave", "Diesel", "H", "Amaderados y Cuero", 1], ["E239", "Hero", "Burberry", "H", "Amaderados y Cuero", 1], ["E2", "Polo Red", "Ralph Lauren", "H", "Especiados y Cálidos", 1], ["E6", "1 Million", "Paco Rabanne", "H", "Especiados y Cálidos", 1], ["E8", "1 Million Privé", "Paco Rabanne", "H", "Especiados y Cálidos", 1], ["E17", "Toy Boy", "Moschino", "H", "Especiados y Cálidos", 1], ["E23", "Eros Flame", "Versace", "H", "Especiados y Cálidos", 1], ["E48", "Plus Plus", "Diesel", "H", "Especiados y Cálidos", 1], ["E52", "Déclaration", "Cartier", "H", "Especiados y Cálidos", 1], ["E58", "Bad Boy", "Carolina Herrera", "H", "Especiados y Cálidos", 1], ["E60", "CK One Shock for Him", "Calvin Klein", "H", "Especiados y Cálidos", 1], ["E62", "Man in Black", "Bvlgari", "H", "Especiados y Cálidos", 1], ["E79", "Asad", "Lattafa", "H", "Especiados y Cálidos", 1], ["E94", "Red Tobacco", "Mancera", "H", "Especiados y Cálidos", 1], ["E97", "Herod", "Parfums de Marly", "H", "Especiados y Cálidos", 1], ["E101", "Halloween Man", "Jesus del Pozo", "H", "Especiados y Cálidos", 1], ["E102", "The Scent", "Hugo Boss", "H", "Especiados y Cálidos", 1], ["E103", "Emblem", "Montblanc", "H", "Especiados y Cálidos", 1], ["E105", "Sauvage Elixir", "Dior", "H", "Especiados y Cálidos", 1], ["E129", "Smoking Hot", "Kilian", "H", "Especiados y Cálidos", 1], ["E133", "No Limits", "Philipp Plein", "H", "Especiados y Cálidos", 1], ["E142", "Attimo Pour Homme", "Salvatore Ferragamo", "H", "Especiados y Cálidos", 1], ["E154", "Tobacco Vanille", "Tom Ford", "H", "Especiados y Cálidos", 1], ["E158", "Tony Iommi", "Xerjoff", "H", "Especiados y Cálidos", 1], ["E189", "Asad Elixir", "Lattafa", "H", "Especiados y Cálidos", 1], ["E205", "Spicebomb", "Viktor & Rolf", "H", "Especiados y Cálidos", 1], ["E209", "Khamrah Dukhan", "Lattafa", "H", "Especiados y Cálidos", 1], ["E228", "Hawas Fire", "Rasasi", "H", "Especiados y Cálidos", 1], ["E230", "Game of Spades Double Bonus", "Jo Milano Paris", "H", "Especiados y Cálidos", 1], ["E7", "1 Million Elixir", "Paco Rabanne", "H", "Dulces y Ambarados", 1], ["E9", "1 Million Lucky", "Paco Rabanne", "H", "Dulces y Ambarados", 1], ["E10", "Black XS", "Paco Rabanne", "H", "Dulces y Ambarados", 1], ["E11", "Black XS L'Excès", "Paco Rabanne", "H", "Dulces y Ambarados", 1], ["E12", "Invictus Victory", "Paco Rabanne", "H", "Dulces y Ambarados", 1], ["E14", "Invictus Intense", "Paco Rabanne", "H", "Dulces y Ambarados", 1], ["E22", "Eros", "Versace", "H", "Dulces y Ambarados", 1], ["E30", "Scandal", "Jean Paul Gaultier", "H", "Dulces y Ambarados", 1], ["E31", "Ultra Male", "Jean Paul Gaultier", "H", "Dulces y Ambarados", 1], ["E32", "Le Beau Le Parfum", "Jean Paul Gaultier", "H", "Dulces y Ambarados", 1], ["E33", "Le Male Elixir", "Jean Paul Gaultier", "H", "Dulces y Ambarados", 1], ["E45", "Stronger With You", "Emporio Armani", "H", "Dulces y Ambarados", 1], ["E49", "Fuel for Life", "Diesel", "H", "Dulces y Ambarados", 1], ["E55", "212 Sexy Men", "Carolina Herrera", "H", "Dulces y Ambarados", 1], ["E59", "Bad Boy Dazzling Garden", "Carolina Herrera", "H", "Dulces y Ambarados", 1], ["E61", "Velvet Gold", "Orientica", "H", "Dulces y Ambarados", 1], ["E67", "Amber Oud Gold Edition", "Al Haramain", "H", "Dulces y Ambarados", 1], ["E68", "Amber Rouge", "Orientica", "H", "Dulces y Ambarados", 1], ["E70", "Royal Amber", "Orientica", "H", "Dulces y Ambarados", 1], ["E74", "Honor & Glory", "Lattafa", "H", "Dulces y Ambarados", 1], ["E76", "Lail Maleki", "Lattafa", "H", "Dulces y Ambarados", 1], ["E80", "Khamrah", "Lattafa", "H", "Dulces y Ambarados", 1], ["E87", "Baccarat Rouge 540", "Maison Francis Kurkdjian", "H", "Dulces y Ambarados", 1], ["E88", "Il Kakuno", "Ilmin", "H", "Dulces y Ambarados", 1], ["E98", "Uomo", "Valentino", "H", "Dulces y Ambarados", 1], ["E106", "Lafayette Street", "Bond No. 9", "H", "Dulces y Ambarados", 1], ["E107", "Naxos", "Xerjoff", "H", "Dulces y Ambarados", 1], ["E108", "New York Nights", "Bond No. 9", "H", "Dulces y Ambarados", 1], ["E113", "Tribeca", "Bond No. 9", "H", "Dulces y Ambarados", 1], ["E117", "Pegasus", "Parfums de Marly", "H", "Dulces y Ambarados", 1], ["E119", "Invictus Victory Elixir", "Paco Rabanne", "H", "Dulces y Ambarados", 1], ["E120", "Mandarin Sky", "Armaf", "H", "Dulces y Ambarados", 1], ["E121", "Asad Zanzibar", "Lattafa", "H", "Dulces y Ambarados", 1], ["E123", "Rolling in Love", "Kilian", "H", "Dulces y Ambarados", 1], ["E125", "9 PM", "Afnan", "H", "Dulces y Ambarados", 1], ["E128", "A*Men", "Mugler", "H", "Dulces y Ambarados", 1], ["E134", "Layton", "Parfums de Marly", "H", "Dulces y Ambarados", 1], ["E137", "Ajwad", "Lattafa", "H", "Dulces y Ambarados", 1], ["E140", "Khamrah Qahwa", "Lattafa", "H", "Dulces y Ambarados", 1], ["E143", "Lionheart", "Armaf", "H", "Dulces y Ambarados", 1], ["E145", "9 PM Rebel", "Afnan", "H", "Dulces y Ambarados", 1], ["E149", "Asad Bourbon", "Lattafa", "H", "Dulces y Ambarados", 1], ["E152", "Althaïr", "Parfums de Marly", "H", "Dulces y Ambarados", 1], ["E153", "Erba Pura", "Xerjoff", "H", "Dulces y Ambarados", 1], ["E155", "Lost Cherry", "Tom Ford", "H", "Dulces y Ambarados", 1], ["E163", "The One for Men", "Dolce & Gabbana", "H", "Dulces y Ambarados", 1], ["E167", "Westside", "Bond No. 9", "H", "Dulces y Ambarados", 1], ["E168", "The Most Wanted", "Azzaro", "H", "Dulces y Ambarados", 1], ["E169", "Game of Spades King", "Jo Milano Paris", "H", "Dulces y Ambarados", 1], ["E171", "Game of Spades Wildcard", "Jo Milano Paris", "H", "Dulces y Ambarados", 1], ["E174", "Bianco Latte", "Giardini di Toscana", "H", "Dulces y Ambarados", 1], ["E175", "Opera", "Sospiro", "H", "Dulces y Ambarados", 1], ["E176", "Angels' Share", "Kilian", "H", "Dulces y Ambarados", 1], ["E180", "Born in Roma Intense", "Valentino", "H", "Dulces y Ambarados", 1], ["E182", "Summer Hammer", "Lorenzo Pazzaglia", "H", "Dulces y Ambarados", 1], ["E184", "Odyssey Artisto", "Armaf", "H", "Dulces y Ambarados", 1], ["E186", "Dark Vanilla", "Montale", "H", "Dulces y Ambarados", 1], ["E187", "New York Amber", "Bond No. 9", "H", "Dulces y Ambarados", 1], ["E193", "Pure XS", "Paco Rabanne", "H", "Dulces y Ambarados", 1], ["E194", "Shaheen Gold", "Lattafa", "H", "Dulces y Ambarados", 1], ["E195", "Pineapple", "Dolce & Gabbana", "H", "Dulces y Ambarados", 1], ["E196", "Chocolate Greedy", "Montale", "H", "Dulces y Ambarados", 1], ["E197", "Onix", "Bharara", "H", "Dulces y Ambarados", 1], ["E199", "Odyssey Mango", "Armaf", "H", "Dulces y Ambarados", 1], ["E201", "Il Orgasme", "Ilmin", "H", "Dulces y Ambarados", 1], ["E207", "Pi", "Givenchy", "H", "Dulces y Ambarados", 1], ["E211", "Karpos", "Ahli", "H", "Dulces y Ambarados", 1], ["E214", "Il Ecentrique", "Ilmin", "H", "Dulces y Ambarados", 1], ["E216", "Mandarin Sky Elixir", "Armaf", "H", "Dulces y Ambarados", 1], ["E220", "Nitro Red Intensely", "Dumont", "H", "Dulces y Ambarados", 1], ["E221", "Club de Nuit Untold", "Armaf", "H", "Dulces y Ambarados", 1], ["E223", "Vulcan Feu", "French Avenue", "H", "Dulces y Ambarados", 1], ["E224", "Club de Nuit Précieux", "Armaf", "H", "Dulces y Ambarados", 1], ["E225", "His Confession", "Lattafa", "H", "Dulces y Ambarados", 1], ["E229", "9 PM Night Out", "Afnan", "H", "Dulces y Ambarados", 1], ["E233", "Joop! Homme", "Joop!", "H", "Dulces y Ambarados", 1], ["E235", "Only the Brave Tattoo", "Diesel", "H", "Dulces y Ambarados", 1], ["E237", "Nitro Red", "Dumont", "H", "Dulces y Ambarados", 1], ["E69", "Oud Saffron", "Orientica", "H", "Oud y Orientales", 1], ["E71", "Oud for Glory", "Lattafa", "H", "Oud y Orientales", 1], ["E72", "Oud Sublime", "Lattafa", "H", "Oud y Orientales", 1], ["E73", "Oud Amethyst", "Lattafa", "H", "Oud y Orientales", 1], ["E75", "Qaa'ed", "Lattafa", "H", "Oud y Orientales", 1], ["E82", "Signature", "Bond No. 9", "H", "Oud y Orientales", 1], ["E91", "Ombre Nomade", "Louis Vuitton", "H", "Oud y Orientales", 1], ["E95", "Arabians", "Montale", "H", "Oud y Orientales", 1], ["E96", "Arabians Tonka", "Montale", "H", "Oud y Orientales", 1], ["E148", "Vanilla Oud", "Kayali", "H", "Oud y Orientales", 1], ["E160", "Oud Wood", "Tom Ford", "H", "Oud y Orientales", 1], ["E166", "Alexandria II", "Xerjoff", "H", "Oud y Orientales", 1], ["E183", "Honey Aoud", "Montale", "H", "Oud y Orientales", 1], ["E188", "Nomad", "Bond No. 9", "H", "Oud y Orientales", 1], ["E222", "Les Sables Roses", "Louis Vuitton", "H", "Oud y Orientales", 1], ["E238", "Interlude", "Amouage", "H", "Oud y Orientales", 1], ["EM12", "Coco Mademoiselle", "Chanel", "M", "Frescos y Cítricos", 1], ["EM15", "Light Blue", "Dolce & Gabbana", "M", "Frescos y Cítricos", 1], ["EM21", "Touch of Pink", "Lacoste", "M", "Frescos y Cítricos", 1], ["EM24", "Funny!", "Moschino", "M", "Frescos y Cítricos", 1], ["EM51", "Tommy Girl", "Tommy Hilfiger", "M", "Frescos y Cítricos", 1], ["EM55", "CH Beauties", "Carolina Herrera", "M", "Frescos y Cítricos", 1], ["EM82", "Acqua di Gioia", "Giorgio Armani", "M", "Frescos y Cítricos", 1], ["EM88", "Yellow Diamond", "Versace", "M", "Frescos y Cítricos", 1], ["EM89", "Toy 2 Pearl", "Moschino", "M", "Frescos y Cítricos", 1], ["EM93", "Eros Pour Femme", "Versace", "M", "Frescos y Cítricos", 1], ["EM102", "Happy", "Clinique", "M", "Frescos y Cítricos", 1], ["EM107", "Born in Roma Donna Yellow Dream", "Valentino", "M", "Frescos y Cítricos", 1], ["EM143", "Amor Amor", "Cacharel", "M", "Frescos y Cítricos", 1], ["EM4", "Omnia Coral", "Bvlgari", "M", "Florales", 1], ["EM7", "212 VIP Rosé", "Carolina Herrera", "M", "Florales", 1], ["EM10", "Good Girl Supreme", "Carolina Herrera", "M", "Florales", 1], ["EM11", "Classique", "Jean Paul Gaultier", "M", "Florales", 1], ["EM14", "Good Girl Blush", "Carolina Herrera", "M", "Florales", 1], ["EM19", "Boss Woman", "Hugo Boss", "M", "Florales", 1], ["EM23", "Legend Pour Femme", "Montblanc", "M", "Florales", 1], ["EM26", "5th Avenue", "Elizabeth Arden", "M", "Florales", 1], ["EM27", "Lady Million", "Paco Rabanne", "M", "Florales", 1], ["EM33", "360", "Perry Ellis", "M", "Florales", 1], ["EM38", "Delina", "Parfums de Marly", "M", "Florales", 1], ["EM40", "Bright Crystal", "Versace", "M", "Florales", 1], ["EM44", "Pink Pretty and Pure", "Victoria's Secret", "M", "Florales", 1], ["EM66", "Eternity", "Calvin Klein", "M", "Florales", 1], ["EM69", "Incanto Charms", "Salvatore Ferragamo", "M", "Florales", 1], ["EM71", "Halloween", "Jesus del Pozo", "M", "Florales", 1], ["EM114", "Elysium Pour Femme", "Roja Parfums", "M", "Florales", 1], ["EM77", "J'adore", "Dior", "M", "Florales", 1], ["EM78", "My Way", "Giorgio Armani", "M", "Florales", 1], ["EM83", "L'Impératrice", "Dolce & Gabbana", "M", "Florales", 1], ["EM87", "L'Eau d'Issey", "Issey Miyake", "M", "Florales", 1], ["EM90", "Divine", "Jean Paul Gaultier", "M", "Florales", 1], ["EM92", "Ralph", "Ralph Lauren", "M", "Florales", 1], ["EM94", "Flower by Kenzo", "Kenzo", "M", "Florales", 1], ["EM95", "Ultraviolet", "Paco Rabanne", "M", "Florales", 1], ["EM97", "Signature for Her", "David Beckham", "M", "Florales", 1], ["EM101", "La Bomba", "Carolina Herrera", "M", "Florales", 1], ["EM105", "Amarige", "Givenchy", "M", "Florales", 1], ["EM106", "Guilty", "Gucci", "M", "Florales", 1], ["EM115", "West Side", "Bond No. 9", "M", "Florales", 1], ["EM118", "Nolita", "Bond No. 9", "M", "Florales", 1], ["EM125", "Bharara Rose", "Bharara", "M", "Florales", 1], ["EM142", "Anaïs Anaïs", "Cacharel", "M", "Florales", 1], ["EM2", "Fantasy in Bloom", "Britney Spears", "M", "Frutales", 1], ["EM3", "Burberry Her", "Burberry", "M", "Frutales", 1], ["EM17", "Hugo XX", "Hugo Boss", "M", "Frutales", 1], ["EM25", "Toy 2 Bubble Gum", "Moschino", "M", "Frutales", 1], ["EM29", "Can Can", "Paris Hilton", "M", "Frutales", 1], ["EM30", "Can Can Burlesque", "Paris Hilton", "M", "Frutales", 1], ["EM32", "Heiress", "Paris Hilton", "M", "Frutales", 1], ["EM34", "L'Eau d'Issey Absolue", "Issey Miyake", "M", "Frutales", 1], ["EM45", "Bombshell", "Victoria's Secret", "M", "Frutales", 1], ["EM48", "Pear Glacé", "Victoria's Secret", "M", "Frutales", 1], ["EM49", "Pure Seduction", "Victoria's Secret", "M", "Frutales", 1], ["EM52", "Toy 2", "Moschino", "M", "Frutales", 1], ["EM56", "Very Good Girl", "Carolina Herrera", "M", "Frutales", 1], ["EM59", "Cheirosa 40", "Sol de Janeiro", "M", "Frutales", 1], ["EM62", "Cheirosa 68", "Sol de Janeiro", "M", "Frutales", 1], ["EM64", "Fame", "Paco Rabanne", "M", "Frutales", 1], ["EM67", "The One", "Dolce & Gabbana", "M", "Frutales", 1], ["EM70", "Yum Yum", "Armaf", "M", "Frutales", 1], ["EM72", "Mayar", "Lattafa", "M", "Frutales", 1], ["EM81", "Dylan Blue Pour Femme", "Versace", "M", "Frutales", 1], ["EM85", "Candy Rose", "Montale", "M", "Frutales", 1], ["EM91", "Yara Tous", "Lattafa", "M", "Frutales", 1], ["EM103", "Poison", "Dior", "M", "Frutales", 1], ["EM104", "Love Spell", "Victoria's Secret", "M", "Frutales", 1], ["EM123", "Corvus", "Ahli", "M", "Frutales", 1], ["EM126", "Vega", "Ahli", "M", "Frutales", 1], ["EM129", "Odyssey Candee", "Armaf", "M", "Frutales", 1], ["EM139", "Gold Fresh Couture", "Moschino", "M", "Frutales", 1], ["EM141", "212 VIP Rosé Elixir", "Carolina Herrera", "M", "Frutales", 1], ["EM144", "Mad About You", "Bath & Body Works", "M", "Frutales", 1], ["EM1", "Fantasy", "Britney Spears", "M", "Dulces y Gourmand", 1], ["EM6", "212 Sexy", "Carolina Herrera", "M", "Dulces y Gourmand", 1], ["EM8", "212 VIP Wild Party", "Carolina Herrera", "M", "Dulces y Gourmand", 1], ["EM9", "Good Girl", "Carolina Herrera", "M", "Dulces y Gourmand", 1], ["EM18", "Scandal", "Jean Paul Gaultier", "M", "Dulces y Gourmand", 1], ["EM20", "Meow", "Katy Perry", "M", "Dulces y Gourmand", 1], ["EM22", "La Vie est Belle", "Lancôme", "M", "Dulces y Gourmand", 1], ["EM31", "Dazzle", "Paris Hilton", "M", "Dulces y Gourmand", 1], ["EM35", "Yara", "Lattafa", "M", "Dulces y Gourmand", 1], ["EM36", "Noble Blush", "Lattafa", "M", "Dulces y Gourmand", 1], ["EM39", "Italica", "Xerjoff", "M", "Dulces y Gourmand", 1], ["EM41", "Cloud", "Ariana Grande", "M", "Dulces y Gourmand", 1], ["EM42", "Yara Candy", "Lattafa", "M", "Dulces y Gourmand", 1], ["EM46", "Coconut Passion", "Victoria's Secret", "M", "Dulces y Gourmand", 1], ["EM47", "Vanilla Lace", "Victoria's Secret", "M", "Dulces y Gourmand", 1], ["EM53", "Cloud Pink", "Ariana Grande", "M", "Dulces y Gourmand", 1], ["EM54", "Bonbon", "Viktor & Rolf", "M", "Dulces y Gourmand", 1], ["EM57", "Cheirosa 62", "Sol de Janeiro", "M", "Dulces y Gourmand", 1], ["EM58", "Cheirosa 87", "Sol de Janeiro", "M", "Dulces y Gourmand", 1], ["EM60", "Cheirosa 71", "Sol de Janeiro", "M", "Dulces y Gourmand", 1], ["EM61", "Cheirosa 59", "Sol de Janeiro", "M", "Dulces y Gourmand", 1], ["EM63", "Island Bliss", "Armaf", "M", "Dulces y Gourmand", 1], ["EM73", "Miss Dior", "Dior", "M", "Dulces y Gourmand", 1], ["EM76", "Ange ou Démon", "Givenchy", "M", "Dulces y Gourmand", 1], ["EM79", "Olympéa", "Paco Rabanne", "M", "Dulces y Gourmand", 1], ["EM86", "Candy", "Prada", "M", "Dulces y Gourmand", 1], ["EM96", "Scandalous", "Victoria's Secret", "M", "Dulces y Gourmand", 1], ["EM98", "Good Girl Légère", "Carolina Herrera", "M", "Dulces y Gourmand", 1], ["EM99", "Éclaire", "Lattafa", "M", "Dulces y Gourmand", 1], ["EM100", "Born in Roma Donna Extradose", "Valentino", "M", "Dulces y Gourmand", 1], ["EM108", "Angel", "Mugler", "M", "Dulces y Gourmand", 1], ["EM110", "Black Opium", "Yves Saint Laurent", "M", "Dulces y Gourmand", 1], ["EM112", "Vanilla Skin", "PHLUR", "M", "Dulces y Gourmand", 1], ["EM113", "Vanilla Suede", "Ariana Grande", "M", "Dulces y Gourmand", 1], ["EM116", "Odyssey Marshmallow", "Armaf", "M", "Dulces y Gourmand", 1], ["EM117", "Éclaire Pistache", "Lattafa", "M", "Dulces y Gourmand", 1], ["EM119", "Berry on Top", "Lattafa", "M", "Dulces y Gourmand", 1], ["EM120", "Cookie Crave", "Lattafa", "M", "Dulces y Gourmand", 1], ["EM121", "Amber Romance", "Victoria's Secret", "M", "Dulces y Gourmand", 1], ["EM124", "Vanilla Freak", "Lattafa", "M", "Dulces y Gourmand", 1], ["EM128", "Dania", "Orientica", "M", "Dulces y Gourmand", 1], ["EM130", "Thank U, Next", "Ariana Grande", "M", "Dulces y Gourmand", 1], ["EM131", "Signature", "Montblanc", "M", "Dulces y Gourmand", 1], ["EM133", "La Vie est Belle Soleil Cristal", "Lancôme", "M", "Dulces y Gourmand", 1], ["EM134", "Her Confession", "Lattafa", "M", "Dulces y Gourmand", 1], ["EM135", "Scandal Le Parfum", "Jean Paul Gaultier", "M", "Dulces y Gourmand", 1], ["EM136", "Teriaq", "Lattafa", "M", "Dulces y Gourmand", 1], ["EM137", "Yara Elixir", "Lattafa", "M", "Dulces y Gourmand", 1], ["EM145", "Wild Madagascar Vanilla", "Bath & Body Works", "M", "Dulces y Gourmand", 1], ["EM146", "Sweet Like Candy", "Ariana Grande", "M", "Dulces y Gourmand", 1], ["EM5", "Secret Obsession", "Calvin Klein", "M", "Ambarados y Amaderados", 1], ["EM13", "Chance", "Chanel", "M", "Ambarados y Amaderados", 1], ["EM16", "Guess Gold", "Guess", "M", "Ambarados y Amaderados", 1], ["EM28", "Lady Million Lucky", "Paco Rabanne", "M", "Ambarados y Amaderados", 1], ["EM37", "Song of Oud", "Ajmal", "M", "Ambarados y Amaderados", 1], ["EM43", "Coco Eau de Parfum", "Chanel", "M", "Ambarados y Amaderados", 1], ["EM50", "Donna Born in Roma", "Valentino", "M", "Ambarados y Amaderados", 1], ["EM65", "Omnia Crystalline", "Bvlgari", "M", "Ambarados y Amaderados", 1], ["EM68", "Euphoria", "Calvin Klein", "M", "Ambarados y Amaderados", 1], ["EM75", "Sí", "Giorgio Armani", "M", "Ambarados y Amaderados", 1], ["EM80", "Chanel N°5", "Chanel", "M", "Ambarados y Amaderados", 1], ["EM84", "Yara Moi", "Lattafa", "M", "Ambarados y Amaderados", 1], ["EM109", "Lolita Lempicka", "Lolita Lempicka", "M", "Ambarados y Amaderados", 1], ["EM122", "9 PM Pour Femme", "Afnan", "M", "Ambarados y Amaderados", 1], ["EM127", "Il Femme", "Ilmin", "M", "Ambarados y Amaderados", 1], ["EM132", "Lady Million Royal", "Paco Rabanne", "M", "Ambarados y Amaderados", 1], ["EM140", "Devotion", "Dolce & Gabbana", "M", "Ambarados y Amaderados", 1]];
@@ -158,19 +195,22 @@ const gen=c=>BY[c][3]=='H'?'Hombre':'Mujer';
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function ink(h){const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (0.299*r+0.587*g+0.114*b)>165?'#333':'#fff'}
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-const r1=v=>Math.round(v*10)/10,r05=v=>Math.round(v*2)/2;
+const r05=v=>Math.round(v*2)/2;
 const fmt=v=>(Math.round(v*10)/10).toString().replace('.',',');
+const pl=(n,s,p)=>n==1?s:(p||s+'s');
+const yLista=l=>l.length>1?l.slice(0,-1).join(', ')+' y '+l[l.length-1]:l[0]||'';
 
 // ───────── La receta de la casa (frasco de 30 ml) ─────────
-// Es la que se viene usando: 15 g de esencia, 5 gotas de fijador (Galaxolide) y base hasta llenar.
-// La app la ajusta según los acordes del perfume. Se cambia aquí si la receta de la casa cambia.
+// 15 g de esencia, 5 gotas de fijador (Galaxolide) y base hasta llenar. 'minima' = lo menos que se pone.
 const CASA={"esencia": 15, "gotas": 5, "minima": 9};
 // Recetas que ya probaste con tus frascos: mandan sobre el cálculo. Se ponen en crear_receta.py.
 const PROBADOS={"E113": {"esencia": 10, "nota": "Tribeca: con 15 g no se expresaba (nota en la hoja, Cultivo 2). Va con 9-10 g."}};
+// Calibración del modelo (la pone crear_receta.py).
+const CAL={"wAc": 0.5, "wNo": 0.35, "wEp": 0.15, "k": 10.7, "s0": 0.25};
 // Pesos para pasar de gramos a mililitros.
 const DENS_ESENCIA=.95, DENS_BASE=.80, ML_GOTA=.05;
 
-// Cada acorde del PDF cae en una familia (la misma tabla del layering).
+// ───────── Acordes del PDF → familias ─────────
 const FAMILIA={'Cítrico':'CIT','Aldehídico':'CIT','Terpénico':'CIT','Champán':'CIT',
   'Fresco':'FRE','Ozónico':'FRE','Acuático':'FRE','Marino':'FRE','Salado':'FRE','Mineral':'FRE','Arena':'FRE','Metálico':'FRE',
   'Fresco especiado':'ARO','Fresco picante':'ARO','Aromático':'ARO','Lavanda':'ARO','Herbal':'ARO','Verde':'ARO','Anís':'ARO','Conífera':'ARO','Musgoso':'ARO','Cannabis':'ARO',
@@ -182,82 +222,211 @@ const FAMILIA={'Cítrico':'CIT','Aldehídico':'CIT','Terpénico':'CIT','Champán
   'Almizclado':'ALM','Atalcado':'ALM',
   'Cuero':'OSC','Ahumado':'OSC','Tabaco':'OSC','Animálico':'OSC','Oud':'OSC'};
 const famDe=l=>FAMILIA[l]||'MAD';
-// En qué piso de la pirámide suena cada familia: salida (se va en minutos), corazón (horas) o fondo (lo que queda).
 const PISO={CIT:[1,0,0],FRE:[.8,.2,0],ARO:[.5,.5,0],FRU:[.4,.6,0],FLO:[.1,.8,.1],GOU:[0,.3,.7],MAD:[0,.3,.7],AMB:[0,.2,.8],ALM:[0,.2,.8],OSC:[0,.1,.9]};
 
-// Cuánto de cada familia tiene el perfume (0 a 1). El primer acorde pesa un poco más.
+// ───────── Notas de la pirámide → materiales ─────────
+// imp = cuánto satura a dosis alta (0 nada … 1 muchísimo) · vol = qué tan rápido se evapora (1 = en minutos)
+// tur = riesgo de enturbiar · mus = es un almizcle, igual que el Galaxolide del fijador
+const CLASES={
+  osc:{n:'Cuero, oud, tabaco, humo',imp:1,vol:0,tur:.3,col:'#5a3b2e'},
+  gou:{n:'Dulces (vainilla, tonka, caramelo)',imp:1,vol:0,tur:.5,col:'#c98b4a'},
+  amb:{n:'Ámbar y ambroxan',imp:.9,vol:0,tur:.2,col:'#d86842'},
+  res:{n:'Resinas y bálsamos',imp:.8,vol:0,tur:1,col:'#8a5a3c'},
+  pat:{n:'Pachulí',imp:.8,vol:0,tur:.3,col:'#6b5a3a'},
+  esp:{n:'Especias cálidas',imp:.6,vol:.2,tur:0,col:'#b85c38'},
+  mus:{n:'Musgos',imp:.6,vol:0,tur:.8,col:'#5f7a52'},
+  alm:{n:'Almizcles',imp:.6,vol:0,tur:0,mus:1,col:'#c9bfd6'},
+  flb:{n:'Flores blancas',imp:.5,vol:.1,tur:0,col:'#efe6c8'},
+  mad:{n:'Maderas',imp:.4,vol:0,tur:0,col:'#99744f'},
+  fru:{n:'Frutas',imp:.3,vol:.5,tur:0,col:'#f0907a'},
+  flo:{n:'Flores',imp:.25,vol:.2,tur:0,col:'#fe9ab6'},
+  aro:{n:'Aromáticas y pimientas',imp:.2,vol:.6,tur:0,col:'#67b6a5'},
+  fug:{n:'Salida fresca (cítricos, acuáticos, verdes)',imp:0,vol:1,tur:0,col:'#e8e05a'},
+  otr:{n:'Otras',imp:.3,vol:.3,tur:0,col:'#d6d0c4'}};
+const POTENTES=['osc','gou','amb','res','pat'];
+// El orden importa: la primera que coincide gana («hoja de tabaco» es tabaco, no hoja verde).
+const MATERIAL=[
+  ['osc',/\boud\b|agar|cuero|\bante\b|gamuza|tabaco|humo|ahumad|abedul|castoreo|civeta|animal/],
+  ['res',/incienso|olibano|mirra|opoponaco|ladano|laudano|labdano|benjui|estoraque|balsam|elemi|almaciga|resina|copaiba|tolu|styrax|gurjun|calamo/],
+  ['gou',/vainilla|tonka|cumarina|caramelo|prali|toffee|azucar|miel|merengue|crema|creme|brulee|cupcake|chocolate|cacao|cafe|capuchino|datil|confitad|gourmand|leche|lacton|\bron\b|conac|whisky|licor|galleta|avellana|almendra|castana|nuez\b|nueces|frutos secos|pistacho|macadamia|malvavisco|chicle|sorbete|dulce|cera de abeja/],
+  ['amb',/ambar|ambrox|ambrofix|amberwood|cetalox|ambreine|orcanox/],
+  ['alm',/almizcle|musk|ambreta|cashmeran|cachemira|atalcad|heliotropo|talco/],
+  ['pat',/pachuli|akigalawood/],
+  ['esp',/canela|clavo|azafran|nuez moscada|casia|pimienta de jamaica|especia|anis estrellado|regaliz|pimenton|comino|curcuma/],
+  ['mus',/musgo/],
+  ['mad',/sandalo|cedro|vetiver|madera|guayaco|caoba|roble|cipriol|papiro|iso e super|pepperwood|palo de rosa|palisandro|teca|ebano|\bpino\b|cipres|abeto|nagarmota|amaderad|sicomoro|heno|trufa|orientales/],
+  ['aro',/lavand|salvia|romero|albahaca|tomillo|estragon|artemisa|absenta|mejorana|oregano|laurel|cilantro|alcaravea|manzanilla|davana|mirto|enebro|pimienta|cardamomo|anis|hinojo|shiso|buchu|mate\b|ginebra|cannabis|hierba/],
+  ['flb',/jazmin|nardo|tuberosa|gardenia|azahar|flor de naranjo|ylang|frangipani|tiare|magnolia|flores blancas|narciso/],
+  ['flo',/rosa|violeta|iris|lirio|peonia|fresia|orquidea|geranio|clavel|mimosa|jacinto|lila|osmanto|loto|nenufar|madreselva|ciclamen|hibisco|calendula|flor|hedione|mahonial|floral|camelia|acacia|tilo|boronia|nomeolvides|campanilla|edelweiss|trebol|cempasuchil|espino/],
+  ['fru',/manzana|pera\b|pina|durazno|melocoton|frambuesa|ciruela|coco|lichi|mango|maracuya|fresa|grosella|casis|mora\b|arandano|cereza|guinda|granada|higo|fruto|fruta|frutal|nectarina|albaricoque|kiwi|membrillo|pitahaya|ruibarbo|platano|carambola|cantalupo|goji|escaramujo/],
+  ['fug',/bergamota|limon|\blima\b|pomelo|toronja|mandarina|naranja|yuzu|cidra|clementina|neroli|petitgrain|citric|verbena|chinotto|marin|acuatic|\bagua\b|\bsal\b|salad|algas|ozon|mineral|pepino|sandia|melon|aldehid|verde|galbano|menta|hierbabuena|eucalipto|\bte\b|jengibre|bambu|aloe|champan|hoja|lluvia|metal|aire|helad|cactus|pedernal|arena|vodka|martini|calypsone|lino/]];
+function claseNota(t){t=norm(t);for(const [c,re] of MATERIAL)if(re.test(t))return c;return 'otr'}
+const partir=t=>String(t||'').split(/,\s*|\s+y\s+/i).map(x=>x.trim()).filter(Boolean);
+const NOTAS={};
+function leerNotas(k){
+  if(NOTAS[k])return NOTAS[k];
+  const n=(FICHAS[k]||{}).notes||{},pisos=n.todas?[['todas',n.todas,1]]:[['salida',n.salida,.7],['corazon',n.corazon,1],['fondo',n.fondo,1.3]];
+  let wi=0,imp=0,vol=0,tur=0,mus=0,cnt=0;const lista=[];
+  pisos.forEach(([p,t,w])=>partir(t).forEach(x=>{const c=claseNota(x),C=CLASES[c];
+    lista.push({nota:x,c,piso:p});wi+=w;imp+=w*C.imp;vol+=C.vol;tur+=C.tur;mus+=(C.mus||0)*(p=='salida'?.6:1);cnt++}));
+  return NOTAS[k]={lista,imp:wi?imp/wi:.35,vol:cnt?vol/cnt:.3,tur:cnt?tur/cnt:0,mus:cnt?mus/cnt:0,cnt};
+}
+// Cuándo se usa (votos): invierno/otoño y noche = perfume más fuerte. 0 = verano de día, 1 = invierno de noche.
+function epoca(k){const w=(FICHAS[k]||{}).when;if(!w)return .5;const v=Object.fromEntries(w.map(x=>[x[0],x[1]]));
+  const est=(v['Invierno']||0)+(v['Otoño']||0),tot=est+(v['Primavera']||0)+(v['Verano']||0),dn=(v['Día']||0)+(v['Noche']||0);
+  return .5*(tot?est/tot:.5)+.5*(dn?(v['Noche']||0)/dn:.5)}
+
+// ───────── Perfil del perfume ─────────
 const PERFIL={};
 function perfil(k){
   if(PERFIL[k])return PERFIL[k];
   const f={CIT:0,FRE:0,ARO:0,FLO:0,FRU:0,GOU:0,MAD:0,AMB:0,ALM:0,OSC:0};let t=0;
   (ACORDES[k]||[]).forEach(([l,w],j)=>{w*=j==0?1.5:1;f[famDe(l)]+=w;t+=w});
   if(t)for(const g in f)f[g]/=t;
-  // Si las notas dicen almizcle pero los acordes no lo marcan, igual cuenta un poco.
-  const n=(FICHAS[k]||{}).notes||{},txt=norm(Object.values(n).join(' '));
-  const musk=f.ALM+(/almizcle|musk/.test(txt)?.06:0)+(/almizclado|atalcado/i.test(((ACORDES[k]||[])[0]||[])[0]||'')?.08:0);
-  const top=f.CIT+f.FRE+.5*f.ARO;
-  const pesado=f.GOU+f.AMB+f.OSC;
-  const fuerte=pesado+.6*f.ALM+.25*f.MAD;
+  const N=leerNotas(k),ep=epoca(k);
+  const primero=((ACORDES[k]||[])[0]||[])[0]||'';
+  const muskAc=f.ALM+(/almizclado|atalcado/i.test(primero)?.08:0);
+  const topAc=f.CIT+f.FRE+.5*f.ARO, pesado=f.GOU+f.AMB+f.OSC, fuerteAc=pesado+.6*f.ALM+.25*f.MAD;
+  // Los tres números que mandan (0 a 1):
+  const S=cl(CAL.wAc*fuerteAc+CAL.wNo*N.imp+CAL.wEp*ep,0,1);   // potencia
+  const V=cl(.6*topAc+.4*N.vol,0,1);                            // salida fresca / volatilidad
+  const Mx=cl(.7*muskAc+.5*N.mus,0,1);                          // almizcle
   const piso=[0,0,0];for(const g in f)PISO[g].forEach((v,i)=>piso[i]+=v*f[g]);
   let tipo;
-  if(musk>=.24)tipo='alm';
-  else if(top>=.42)tipo='fre';
-  else if(f.OSC>=.2)tipo='osc';
-  else if(pesado>=.42)tipo='dul';
+  if(Mx>=.22&&S<.62)tipo='alm';
+  else if(V>=.45&&S<.45)tipo='fre';
+  else if(S>=.45&&(f.OSC>=.18||(N.lista.filter(x=>x.c=='osc').length>=2&&S>=.55)))tipo='osc';
+  else if(S>=.56)tipo='dul';
   else if(f.FLO+f.FRU>=.4)tipo='flo';
   else tipo='mad';
-  return PERFIL[k]={f,musk,top,pesado,fuerte,piso,tipo};
+  return PERFIL[k]={f,N,ep,S,V,Mx,pesado,piso,tipo};
 }
-const TIPOS={
-  fre:{n:'Fresco',largo:'fresco / cítrico'},
-  alm:{n:'Almizclado',largo:'almizclado / limpio'},
-  dul:{n:'Dulce pesado',largo:'dulce / ambarado'},
-  osc:{n:'Oscuro',largo:'oscuro (cuero, oud, tabaco)'},
-  flo:{n:'Floral',largo:'floral / frutal'},
-  mad:{n:'Amaderado',largo:'amaderado / aromático'}};
+const TIPOS={fre:{n:'Fresco'},alm:{n:'Almizclado'},dul:{n:'Dulce / ámbar'},osc:{n:'Oscuro'},flo:{n:'Floral'},mad:{n:'Amaderado'}};
 
-// La receta recomendada para un frasco de 30 ml.
-function receta(k){
-  const P=perfil(k),f=P.f;
-  // Esencia: los pesados con menos, para que no queden aceitosos ni empalagosos y se despeguen de la piel.
-  // Qué tan fuerte es la esencia: lo dulce, ámbar, oscuro y almizclado pesa mucho; la madera un poco.
-  // Calibrado con el Tribeca: con 15 g no se expresaba, con 9-10 g sí.
-  let es=CASA.esencia-8.5*Math.max(0,P.fuerte-.15);
-  es=cl(r05(es),CASA.minima,CASA.esencia);
-  const pr=PROBADOS[k];if(pr&&pr.esencia!=null)es=pr.esencia;
-  // Fijador (Galaxolide, que es un almizcle): los almizclados casi no llevan, los frescos llevan poco para no tapar la salida.
-  // El fijador va en proporción a la esencia (5 gotas por 15 g) y se baja a los almizclados, frescos y pesados.
-  let go=CASA.gotas*es/CASA.esencia-14*Math.max(0,P.musk-.08)-8*Math.max(0,P.top-.33)-4*Math.max(0,P.pesado-.45);
-  if(P.tipo=='alm')go=Math.min(go,P.musk>=.35?1:2);  // los almizclados nunca pasan de 2 gotas
-  go=cl(Math.round(go),0,CASA.gotas);
-  // Reposo: lo fresco se asienta rápido, lo pesado tarda más.
-  const reposo=cl(Math.round((8+14*P.pesado+8*P.musk+6*f.MAD)/1)*1,7,21);
-  if(pr&&pr.gotas!=null)go=pr.gotas;
-  return {es,go,reposo,probado:pr};
-}
-// Cómo queda: 1 a 5 (aproximado).
-function resultado(k,es,go){
+// ───────── El modelo: receta para 30 ml ─────────
+const MODELO={};
+function modelo(k){
+  if(MODELO[k])return MODELO[k];
   const P=perfil(k);
-  const fuerza=es/CASA.esencia;                       // 1 = receta de la casa
-  const tapa=Math.max(0,go-2)*.12+Math.max(0,P.musk-.15)*go*.25; // el fijador apaga la salida, más si ya es almizclado
-  const salida=cl(1.3+P.piso[0]*5.5*fuerza-tapa,1,5);
-  const fondo=P.piso[2];
-  const empalago=Math.max(0,P.pesado-.3)*Math.max(0,es-12)*.6;   // mucha esencia pesada: se pega a la piel
-  const proy=cl(1.6+fondo*2.2+P.f.ARO*1.2+(fuerza-.8)*2-empalago,1,5);
-  const dura=cl(1+fondo*3.2+go*.12+(fuerza-.8)*2.2,1,5);
-  return {salida,proy,dura};
+  // Esencia: 15 g hasta que la potencia pasa del umbral; de ahí baja hasta 9 g.
+  const es=cl(r05(CASA.esencia-CAL.k*Math.max(0,P.S-CAL.s0)),CASA.minima,CASA.esencia);
+  const go=gotasPara(P,es);
+  // Reposo: más potencia y más resinas = más días.
+  const reposo=cl(Math.round(7+14*P.S+4*P.N.tur),7,21);
+  return MODELO[k]={es,go,reposo};
+}
+// Fijador: 1 gota por cada 3 g de esencia, menos si ya es almizclado, muy fresco o muy pesado.
+function gotasPara(P,es){
+  let go=CASA.gotas*es/CASA.esencia-12*Math.max(0,P.Mx-.08)-6*Math.max(0,P.V-.35)-6*Math.max(0,P.S-.5);
+  go=Math.round(go);
+  if(P.tipo=='alm')go=Math.min(go,P.Mx>=.35?1:2);  // los almizclados nunca pasan de 2 gotas
+  return cl(go,P.Mx>=.25?0:1,CASA.gotas);
+}
+
+// ───────── Tus pruebas (se guardan en este celular o computadora) ─────────
+const KEY='arpeggio-receta-pruebas';
+let PRUEBAS={};try{PRUEBAS=JSON.parse(localStorage.getItem(KEY))||{}}catch(_){}
+const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(PRUEBAS))}catch(_){}};
+const ultima=k=>{const l=PRUEBAS[k];return l&&l.length?l[l.length-1]:null};
+const fechaCorta=f=>{const [y,m,d]=f.split('-');return `${d}/${m}/${y}`};
+// Receta "real" de un perfume ya probado: la tuya (si la hay) o la de PROBADOS.
+function probada(k){
+  const u=ultima(k);if(u)return {es:u.nes,go:u.ngo,de:'mia',fecha:u.f};
+  const p=PROBADOS[k];if(p)return {es:p.esencia??modelo(k).es,go:p.gotas??null,de:'probado',nota:p.nota};
+  return null;
+}
+// Qué tan parecidos son dos perfumes (0 a 1), por sus acordes.
+const VEC={};
+const vec=k=>VEC[k]||(VEC[k]=(()=>{const v={};(ACORDES[k]||[]).forEach(([l,w],j)=>v[l]=w*(j==0?1.5:1));return v})());
+function similitud(a,b){const x=vec(a),y=vec(b);let d=0,na=0,nb=0;for(const l in x){na+=x[l]**2;if(y[l])d+=x[l]*y[l]}for(const l in y)nb+=y[l]**2;return na&&nb?d/Math.sqrt(na*nb):0}
+
+// La receta que se recomienda: tu prueba > probado > corregido por un parecido ya probado > modelo.
+function receta(k){
+  const M=modelo(k),P=perfil(k),pr=probada(k);
+  if(pr)return {...M,es:pr.es,go:pr.go??gotasPara(P,pr.es),fuente:pr};
+  let mejor=null;
+  for(const r of new Set([...Object.keys(PROBADOS),...Object.keys(PRUEBAS)])){
+    if(r==k||!BY[r]||!probada(r))continue;const s=similitud(k,r);
+    if(s>=.8&&(!mejor||s>mejor.s))mejor={r,s};
+  }
+  if(mejor){
+    const R=probada(mejor.r),Mr=modelo(mejor.r),w=Math.min(1,(mejor.s-.75)/.2);
+    const es=cl(r05(M.es+(R.es-Mr.es)*w),CASA.minima-1,CASA.esencia);
+    let go=gotasPara(P,es);if(R.go!=null)go=cl(Math.round(go+(R.go-gotasPara(perfil(mejor.r),R.es))*w),0,CASA.gotas+1);
+    if(es!=M.es||go!=M.go)return {...M,es,go,fuente:{de:'parecido',ref:mejor.r,sim:mejor.s,es:R.es}};
+  }
+  return {...M,fuente:null};
+}
+
+// Cómo va a quedar (1 a 5, aproximado).
+function resultado(k,es,go){
+  const P=perfil(k),M=modelo(k),over=Math.max(0,es-M.es),under=Math.max(0,M.es-es);
+  const salida=cl(1+4.2*P.V*Math.sqrt(es/CASA.esencia)-(Math.max(0,go-2)*.15+P.Mx*go*.25),1,5);
+  const expresion=cl(2.3+1.7*P.S+.6*P.V-.5*over-.3*under-Math.max(0,go-M.go)*.15,1,5);
+  const dura=cl(1.1+2.8*P.S+.8*(1-P.V)+.1*go-.25*under+.1*over,1,5);
+  return {salida,expresion,dura};
 }
 const nivel=v=>v>=4.2?'Muy alta':v>=3.4?'Alta':v>=2.6?'Media':v>=1.8?'Baja':'Muy baja';
+// Riesgo de que quede turbio (0 a 1).
+const turbio=(k,es)=>{const P=perfil(k);return cl(es/CASA.esencia*(1.4*P.N.tur+.3*P.S),0,1)};
 
 // Cantidades para un frasco de X ml y N frascos.
 function cantidades(es30,go30,ml,n){
   const esG=es30*ml/30*n, gotas=Math.max(go30?1:0,Math.round(go30*ml/30*n));
   const esMl=esG/DENS_ESENCIA, fijMl=gotas*ML_GOTA;
   const baseMl=Math.max(0,ml*n-esMl-fijMl), baseG=baseMl*DENS_BASE;
-  return {esG,gotas,esMl,fijMl,baseMl,baseG,total:ml*n,pesoTotal:esG+fijMl*1.0+baseG,pct:esMl/(ml*n)};
+  return {esG,gotas,esMl,fijMl,baseMl,baseG,total:ml*n,pesoTotal:esG+fijMl+baseG,pct:esMl/(ml*n)};
 }
 
-const st={a:'',ml:30,n:1,es:null,go:null,tipo:'',genero:'todos',seccion:''};
+// ───────── Diagnóstico: cómo salió y qué cambiar ─────────
+const SINTOMAS=[
+  ['apagado','No se expresa, apagado'],['fuerte','Muy fuerte o empalagoso'],['rapido','Se va rápido'],
+  ['plano','Plano, sin salida'],['alcohol','Pica a alcohol'],['turbio','Turbio o lechoso'],
+  ['aceitoso','Aceitoso en la piel'],['noparece','No se parece al original'],['bien','Quedó perfecto']];
+function diagnosticar(k,es0,go0,dias,s){
+  const P=perfil(k),M=modelo(k),A=[],tiene=x=>s.includes(x);
+  const verde=dias!=null&&dias<M.reposo;
+  if(tiene('bien'))return {A:[`Guárdala: <b>${fmt(es0)} g y ${go0} ${pl(go0,'gota')}</b> queda como tu receta de este perfume, y los que se le parecen se corrigen igual.`],es:es0,go:go0,verde:false};
+  // Si usaste más esencia de la que lleva según su potencia, la corrección va directo a la calculada.
+  const sobra=es0>M.es+.4, metas=[es0];
+  let dicho=false;
+  const bajar=(d,porque)=>{const t=sobra?M.es:Math.max(CASA.minima,es0-d);metas.push(t);
+    if(sobra&&dicho){A.push(porque);return}dicho=true;
+    A.push(`${porque} ${sobra?`Usaste ${fmt(es0)} g y, para lo potente que es (${Math.round(P.S*10)} de 10), lleva <b>${fmt(M.es)} g</b>.`:t<es0?`Baja ${fmt(es0-t)} g.`:'Ya está en el mínimo de esencia: el problema puede ser la esencia del proveedor o la nariz (pide a otra persona que lo huela).'}`)};
+  let goMenos=0,goMas=0,esMas=0;
+  const temprano=verde&&s.some(x=>['apagado','rapido','plano','alcohol','noparece'].includes(x));
+  if(temprano)A.push(`<b>Todavía está verde:</b> lleva ${dias} ${pl(dias,'día')} y necesita ${M.reposo}. Antes de eso la esencia y el alcohol no se han unido: pica, la salida no se siente y parece que dura poco. <b>No cambies la receta por eso</b>; vuelve a probarlo el día ${M.reposo}.`);
+  else{
+    if(tiene('apagado')){bajar(P.S>=.5?1.5:1,'<b>No se expresa:</b> tiene más esencia de la que aguanta y se queda pegada a la piel.');if(P.Mx>.15)goMenos=Math.max(goMenos,1)}
+    if(tiene('alcohol'))A.push('<b>Pica a alcohol:</b> rocía y espera 30 segundos antes de oler; el primer golpe siempre es alcohol. Si después de eso sigue picando, dale 5 a 7 días más de reposo. No hace falta cambiar la receta.');
+    if(tiene('plano')){
+      if(go0>0){goMenos=Math.max(goMenos,2);A.push('<b>Plano, sin salida:</b> el fijador (que es almizcle) está tapando las notas de arriba. Lleva menos fijador.')}
+      else bajar(1,'<b>Plano, sin salida:</b> ya no lleva fijador, así que lo que tapa la salida es el exceso de fondo.')}
+    if(tiene('rapido')){
+      if(P.V>=.45){A.push('<b>Se va rápido:</b> es un fresco; es normal que dure de 3 a 5 horas en la piel. En la ropa dura mucho más.');if(P.Mx<.25)goMas=1;if(es0<M.es||es0<CASA.esencia&&P.S<.35)esMas=1}
+      else{A.push('<b>Se va rápido:</b> un perfume potente casi nunca se va. Lo más probable es que la nariz se acostumbró (fatiga) o que no percibes bien los almizcles. Pide a otra persona que lo huela a las 3 horas. Si tampoco lo siente, entonces sí: 1 gota más de fijador. Por ahora la receta no cambia.')}
+    }
+    if(tiene('noparece')){A.push('<b>No se parece:</b> las esencias del proveedor se parecen más en el fondo que en la salida. Compáralo a las 2 horas, no al rociar.');if(go0>2)goMenos=Math.max(goMenos,1)}
+  }
+  if(tiene('fuerte'))bajar(1.5,'<b>Muy fuerte o empalagoso:</b> con menos esencia se abre y se siente más limpio.');
+  if(tiene('aceitoso'))bajar(1,'<b>Aceitoso:</b> es esencia que sobra y no se disuelve.');
+  if(tiene('turbio')){A.push('<b>Turbio:</b> mételo 24 a 48 horas en la nevera y fíltralo con filtro de café; después déjalo reposar unos días. Usa alcohol de perfumería sin agua: el agua enturbia.');if(es0>=12||sobra)metas.push(sobra?M.es:es0-1)}
+  let es=Math.min(...metas);if(es==es0&&esMas)es=es0+1;
+  es=cl(r05(es),CASA.minima,CASA.esencia);
+  // El fijador sigue a la esencia: si baja la esencia, baja en proporción.
+  let go=go0;const prop=gotasPara(P,es);
+  if(es<es0&&go>prop){go=prop;A.push(`El fijador baja a <b>${go} ${pl(go,'gota')}</b>, en proporción a la nueva esencia.`)}
+  if(goMenos&&go>0){const d=Math.min(go,goMenos);go-=d;A.push(`Quítale ${d} ${pl(d,'gota')} de fijador${P.Mx>.15?': ya trae almizcle':''}.`)}
+  else if(goMas&&go<CASA.gotas){go+=1;A.push('Sube 1 gota de fijador para alargar el fondo.')}
+  if(es>es0)A.push(`Sube la esencia a <b>${fmt(es)} g</b>.`);
+  return {A,es,go:cl(go,0,CASA.gotas+1),verde};
+}
+// ───────── Pantalla ─────────
+const st={a:'',ml:30,n:1,es:null,go:null,tipo:'',genero:'todos',seccion:'',todos:false,tengo:30,sint:[],pes:null,pgo:null,pdias:null,msg:''};
+const fuenteTxt=(R,corto)=>{const f=R.fuente;if(!f)return '';
+  if(f.de=='mia')return corto?'tu receta':`Tu receta, de tu prueba del ${fechaCorta(f.fecha)}`;
+  if(f.de=='probado')return corto?'probado':'Probado por ti';
+  return corto?`≈ ${BY[f.ref][1]}`:`Corregida porque se parece a ${BY[f.ref][1]} (${Math.round(f.sim*100)} %), que ya probaste con ${fmt(f.es)} g`};
 const tags=c=>{const p=BY[c];return `<div class="tags"><span class="code">${c}</span><span class="tag ${p[3]=='H'?'h':'m'}">${gen(c)}</span><span class="tag t">${TIPOS[perfil(c).tipo].n}</span><span class="tag f">${esc(p[4])}</span></div>`};
 const picker=()=>`<span class="label">Perfume</span><div class="pick"><input type="search" data-slot="a" placeholder="Nombre, marca o código (ej. E44)" autocomplete="off"><div class="opts" id="opts-a"></div></div>`;
 function elegido(c){const p=BY[c];return `<span class="label">Perfume</span><button class="quitar" data-quitar="a">Cambiar</button>
@@ -276,69 +445,109 @@ function frasco(){
   return `<span class="label">Frasco</span>
     <div class="ctl"><span class="label">Tamaño</span>${num('ml',st.ml,'ml')}</div>
     <div class="chips" style="margin:-4px 0 14px">${[5,10,30,50,100].map(chip).join('')}</div>
-    <div class="ctl"><span class="label">Cuántos</span>${num('n',st.n,st.n==1?'frasco':'frascos')}</div>
+    <div class="ctl"><span class="label">Cuántos</span>${num('n',st.n,pl(st.n,'frasco'))}</div>
     <p class="leyenda" style="margin:0">Si haces varios juntos en el vasito, pon cuántos y te da el total.</p>`;
 }
 
 function frase(P){
   return {
-    fre:`Es <b>fresco</b>: lo que vende es la salida (cítricos, notas verdes o acuáticas) y esa se va rápido. Va con toda la esencia y <b>poco fijador</b>, porque el Galaxolide aplasta la salida.`,
-    alm:`Es <b>almizclado</b>, y el fijador (Galaxolide) también es un almizcle. Con las ${CASA.gotas} gotas de siempre queda plano, tapa la salida y mucha gente deja de olerlo. Por eso <b>casi no lleva fijador</b>.`,
-    dul:`Es <b>dulce y pesado</b> (vainilla, ámbar, caramelo, especias). Es una esencia fuerte que se fija sola. Con 15 g queda aceitosa, turbia y pegada a la piel, y no se expresa. Con <b>bastante menos esencia</b> se abre y se siente alrededor.`,
-    osc:`Es <b>oscuro</b> (cuero, oud, humo o tabaco). Es de lo más fuerte que hay: con <b>bastante menos esencia</b> y poco fijador respira y no ahoga.`,
-    flo:`Es <b>floral o frutal</b>. Equilibrado: va con la receta de la casa, ajustada a lo que tenga de fondo.`,
-    mad:`Es <b>amaderado o aromático</b>. Equilibrado: va con la receta de la casa, ajustada a lo que tenga de fondo.`}[P.tipo];
+    fre:`Es <b>fresco</b>: lo que vende es la salida, y esa se evapora rápido. Va con toda la esencia y <b>poco fijador</b>, porque el Galaxolide le tapa la salida.`,
+    alm:`Es <b>almizclado</b>, y el fijador (Galaxolide) también es un almizcle. Con las ${CASA.gotas} gotas de siempre queda plano y mucha gente deja de olerlo. Por eso <b>casi no lleva fijador</b>.`,
+    dul:`Es <b>dulce / ambarado</b>: trae materias muy potentes que se fijan solas. Con mucha esencia queda aceitoso, turbio y pegado a la piel, y no se expresa. Con <b>bastante menos esencia</b> se abre y se siente alrededor.`,
+    osc:`Es <b>oscuro</b> (cuero, oud, humo o tabaco). Es de lo más potente que hay: con <b>bastante menos esencia</b> y poco fijador respira y no ahoga.`,
+    flo:`Es <b>floral o frutal</b>. La esencia se ajusta a lo potente que sea su fondo y el fijador a cuánto almizcle trae.`,
+    mad:`Es <b>amaderado o aromático</b>. La esencia se ajusta a lo potente que sea su fondo y el fijador a cuánto almizcle y salida fresca tiene.`}[P.tipo];
 }
+const unicos=l=>[...new Set(l.map(x=>x.toLowerCase()))];
+const notasDe=(P,cs,n=5)=>unicos(P.N.lista.filter(x=>cs.includes(x.c)).map(x=>x.nota)).slice(0,n);
 function porques(k,R,es,go){
-  const P=perfil(k),f=P.f,L=[];
-  const pc=v=>Math.round(v*100)+'%';
-  if(R.probado&&R.probado.nota)L.push(`<b>Probado por ti:</b> ${esc(R.probado.nota)}`);
-  if(es<CASA.esencia)L.push(`<b>${fmt(es)} g de esencia en vez de ${CASA.esencia}:</b> es una esencia fuerte: ${pc(P.pesado)} de notas pesadas (dulce, ámbar, cuero, oud)${P.musk>.1?` y ${pc(P.musk)} de almizcle`:''}. Con más esencia se pone turbia y aceitosa, y en la piel se queda pegada en vez de expresarse.`);
-  else L.push(`<b>${fmt(es)} g de esencia, la receta de la casa:</b> ${P.top>.35?'las notas de salida se evaporan rápido y necesitan toda la esencia para sentirse.':'tiene buen balance entre salida y fondo.'}`);
-  if(go<CASA.gotas){
+  const P=perfil(k),L=[],pc=v=>Math.round(v*10);
+  const f=R.fuente;
+  if(f&&f.de=='probado'&&f.nota)L.push(`<b>Probado por ti:</b> ${esc(f.nota)}`);
+  if(f&&f.de=='mia')L.push(`<b>${fuenteTxt(R)}.</b> Manda sobre el cálculo.`);
+  if(f&&f.de=='parecido')L.push(`<b>${fuenteTxt(R)}.</b> Le pasé la misma corrección.`);
+  const pot=notasDe(P,POTENTES),fug=notasDe(P,['fug','aro']),alm=notasDe(P,['alm']);
+  if(es<CASA.esencia)L.push(`<b>${fmt(es)} g de esencia en vez de ${CASA.esencia}:</b> potencia ${pc(P.S)} de 10${pot.length?`, por ${yLista(pot)}`:''}. Esas materias saturan: con más esencia se queda pegada a la piel, turbia y empalagosa; con menos, se expande.`);
+  else L.push(`<b>${fmt(es)} g de esencia, toda la de la casa:</b> potencia ${pc(P.S)} de 10. ${fug.length?`Lo que lo define es ${yLista(fug.slice(0,4))}, que se evapora rápido y necesita toda la esencia para sentirse.`:'No trae materias que saturen.'}`);
+  const prop=Math.round(CASA.gotas*es/CASA.esencia);
+  if(go<prop){
     const r=[];
-    if(P.musk>.12)r.push(`ya trae almizcle (${pc(P.musk)}) y el Galaxolide suma más de lo mismo: queda plano y se deja de oler`);
-    if(P.top>.38)r.push(`es ${pc(P.top)} salida fresca, y el fijador la tapa`);
-    if(P.pesado>.48)r.push('el fondo pesado ya lo fija solo');
-    L.push(`<b>${go} gota${go==1?'':'s'} de fijador en vez de ${CASA.gotas}:</b> ${r.join('; ')||'no necesita más'}.`);
-  }else L.push(`<b>${go} gotas de fijador:</b> no tiene mucho almizcle, así que el fijador ayuda a que dure sin taparlo.`);
-  L.push(`<b>${R.reposo} días de reposo:</b> ${P.pesado>.4?'los pesados tardan más en integrarse con el alcohol.':P.top>.4?'lo fresco se asienta rápido, pero antes de eso pica el alcohol y la salida no se siente.':'antes de eso pica el alcohol y no se siente bien.'}`);
+    if(P.Mx>.12)r.push(`ya trae almizcle${alm.length?` (${yLista(alm.slice(0,3))})`:''} y el Galaxolide suma más de lo mismo: queda plano y se deja de oler`);
+    if(P.V>.38)r.push(`tiene mucha salida fresca (${pc(P.V)} de 10) y el fijador la tapa`);
+    if(P.S>.52)r.push('es tan potente que se fija solo');
+    L.push(`<b>${go} ${pl(go,'gota')} de fijador${prop!=go?` en vez de ${prop}`:''}:</b> ${r.join('; ')||'no necesita más'}.`);
+  }else L.push(`<b>${go} ${pl(go,'gota')} de fijador:</b> la proporción de la casa (1 gota por cada 3 g de esencia). No tiene mucho almizcle, así que ayuda a que dure sin taparlo.`);
+  L.push(`<b>${R.reposo} días de reposo:</b> ${P.S>.55?'lo potente y lo resinoso tardan más en unirse con el alcohol.':P.V>.45?'lo fresco se asienta rápido, pero antes pica el alcohol y la salida no se siente.':'antes de eso pica el alcohol y no se siente bien.'}`);
   return `<ul class="porque">${L.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 }
+function materiales(k){
+  const P=perfil(k),g={};P.N.lista.forEach(x=>(g[x.c]=g[x.c]||[]).push(x.nota));
+  const orden=['fug','aro','fru','flo','flb','mad','alm','esp','mus','pat','res','amb','gou','osc','otr'].filter(c=>g[c]);
+  if(!orden.length)return '<p class="sin">Sin notas.</p>';
+  return `<div class="mats">${orden.map(c=>`<div class="mat"><b><i style="background:${CLASES[c].col}"></i>${CLASES[c].n}</b><span>${esc(unicos(g[c]).join(', '))}</span></div>`).join('')}</div>
+    <p class="leyenda">De arriba a abajo: de lo que se evapora primero a lo más potente. Lo de abajo es lo que obliga a bajar la esencia.</p>`;
+}
 const barras=rows=>`<div class="bars">${rows.map(([l,v])=>`<div class="bar"><span>${l}</span><div class="trk"><div class="fill" style="width:${v/5*100}%"></div></div><em>${nivel(v)}</em></div>`).join('')}</div>`;
+const med=(l,v)=>`<div class="med"><span>${l} · ${Math.round(v*10)}/10</span><div class="trk"><div class="fill" style="width:${v*100}%"></div></div></div>`;
 const colAcordes=c=>`<div class="acc">${(ACORDES[c]||[]).map(([l,w,col])=>`<div style="width:${w}%;background:${col};color:${ink(col)}">${esc(l)}</div>`).join('')}</div>`;
 function notas(c){const n=(FICHAS[c]||{}).notes;if(!n)return '<p class="sin">Sin notas.</p>';
   return `<div class="notas">${n.todas?`<h4>Notas principales</h4><p>${esc(n.todas)}</p>`:`<h4>Salida</h4><p>${esc(n.salida)}</p><h4>Corazón</h4><p>${esc(n.corazon)}</p><h4>Fondo</h4><p>${esc(n.fondo)}</p>`}</div>`}
 
+function diagnostico(k,R,es,go){
+  const pes=st.pes??es,pgo=st.pgo??go,pd=st.pdias??R.reposo;
+  const chip=([id,t])=>`<button class="chip ${st.sint.includes(id)?'on':''}" data-sint="${id}">${t}</button>`;
+  let res='';
+  if(st.sint.length){
+    const D=diagnosticar(k,pes,pgo,pd,st.sint),cambia=D.es!=pes||D.go!=pgo;
+    res=`<div class="res-diag"><span class="label">Qué hacer</span><ul>${D.A.map(a=>`<li>${a}</li>`).join('')}</ul>
+      <span class="label">${cambia?'Para la próxima tanda':'La receta se queda igual'}</span><div class="prox">${fmt(D.es)} g · ${D.go} ${pl(D.go,'gota')}</div>
+      <div class="copiar" style="margin-top:10px"><button class="btn" data-guardar>Guardar esta prueba</button><span>${st.msg}</span></div></div>`;
+  }else if(st.msg)res=`<p class="leyenda">${st.msg}</p>`;
+  const H=(PRUEBAS[k]||[]).map((p,i)=>`<li><span>${fechaCorta(p.f)} · hecho con ${fmt(p.es)} g y ${p.go} ${pl(p.go,'gota')} · ${p.dias??'?'} días · ${p.s.map(x=>(SINTOMAS.find(y=>y[0]==x)||[,x])[1].toLowerCase()).join(', ')} → <b>${fmt(p.nes)} g · ${p.ngo} ${pl(p.ngo,'gota')}</b></span><button data-borrar="${k}|${i}">Borrar</button></li>`).reverse().join('');
+  return `<section class="fila"><span class="label">¿Ya lo hiciste? Dime cómo salió</span><div class="diag">
+    <div class="fila2"><div class="ctl"><span class="label">Lo hice con</span>${num('pes',pes,'g')}</div><div class="ctl"><span class="label" style="min-width:0">y</span>${num('pgo',pgo,'gotas')}</div>
+    <div class="ctl"><span class="label">Días de reposo</span>${num('pdias',pd,pl(pd,'día'))}</div></div>
+    <span class="label">Qué notaste (puedes marcar varias)</span><div class="sintomas">${SINTOMAS.map(chip).join('')}</div>${res}
+    ${H?`<span class="label" style="display:block;margin-top:16px">Tus pruebas de este perfume</span><ul class="hist">${H}</ul>`:''}
+  </div></section>`;
+}
+
 function ver(){
-  const k=st.a,A=BY[k],P=perfil(k),R=receta(k);
+  const k=st.a,P=perfil(k),R=receta(k),M=modelo(k);
   const es=st.es??R.es,go=st.go??R.go,mano=st.es!=null||st.go!=null;
-  const C=cantidades(es,go,st.ml,st.n),Res=resultado(k,es,go),Rec=resultado(k,R.es,R.go);
+  const C=cantidades(es,go,st.ml,st.n),Res=resultado(k,es,go),T=turbio(k,es);
   const varios=st.n>1,donde=varios?'el vasito':'el frasco';
   const ojo=[];
-  if(es>R.es+.4&&P.pesado>.35)ojo.push('Con más esencia de la recomendada este perfume puede quedar turbio y empalagoso.');
-  if(go>R.go&&P.musk>.15)ojo.push('Con más fijador del recomendado se apaga: el almizcle tapa la salida.');
+  if(es>R.es+.4&&P.S>.45)ojo.push('Con más esencia de la recomendada este perfume puede quedar turbio, empalagoso y pegado a la piel.');
+  if(go>R.go&&P.Mx>.15)ojo.push('Con más fijador del recomendado se apaga: el almizcle tapa la salida.');
   if(C.pct>.55)ojo.push('Pasa de 55 % de esencia: casi seguro queda aceitoso y turbio.');
-  const pi=P.piso;
+  if(T>=.6)ojo.push('Riesgo alto de que quede turbio: lee el paso de la nevera.');
+  if(P.V>=.55&&P.S<.3)ojo.push('Es muy fresco: aunque esté perfecto, en la piel dura de 3 a 5 horas. En la ropa dura mucho más.');
+  const porFrasco=es*st.ml/30,rinde=Math.floor(st.tengo/porFrasco+1e-9),sobra=st.tengo-rinde*porFrasco,antes=Math.floor(st.tengo/(CASA.esencia*st.ml/30)+1e-9);
   const pasos=[
     `Pon ${donde} vacío en la balanza y ponla en cero.`,
     `Echa <b>${fmt(C.esG)} g de esencia</b>${varios?` (${fmt(C.esG/st.n)} g por frasco)`:''}.`,
-    C.gotas?`Echa <b>${C.gotas} gota${C.gotas==1?'':'s'} de fijador</b>.`:`<b>No le pongas fijador.</b>`,
+    C.gotas?`Echa <b>${C.gotas} ${pl(C.gotas,'gota')} de fijador</b> y mueve suave para que se mezcle con la esencia.`:`<b>No le pongas fijador.</b>`,
     `Completa con base hasta que la balanza marque <b>${fmt(C.pesoTotal)} g</b> (son unos ${fmt(C.baseMl)} ml de base).${st.ml>=30?' Deja el cuello libre para la válvula.':''}`,
     `Tapa y agita un minuto.${varios?' Después reparte en los frascos.':''}`,
+    T>=.35?`Si se ve turbio: 24 a 48 horas en la nevera y fíltralo con filtro de café antes del reposo.`:null,
     `Déjalo reposar <b>${R.reposo} días</b> en un lugar fresco y oscuro. Agítalo cada 2 o 3 días.`,
-    `Para probarlo, déjalo unas horas a temperatura ambiente. ${P.tipo=='fre'?'Pruébalo solo o primero: si antes oliste uno pesado no lo vas a sentir.':'Prueba pocos a la vez y descansa la nariz entre uno y otro.'}`];
+    `Para probarlo: unas horas a temperatura ambiente, rocía en la muñeca y huele a los 30 segundos, a la hora y a las 3 horas. ${P.V>=.45?'Pruébalo solo o primero: si antes oliste uno pesado no lo vas a sentir.':'Prueba pocos a la vez y descansa la nariz entre uno y otro.'}`].filter(Boolean);
   const chipT=(id,v,on)=>`<button class="chip ${on?'on':''}" data-${id}="${v}">${v}</button>`;
-  return `<div class="resumen"><div class="pct">${fmt(R.es)} g · ${R.go}<small>esencia · gotas · 30 ml · ${Math.round(R.es/DENS_ESENCIA/30*100)}% esencia${R.probado?' · probado':''}</small></div><div><p>${frase(P)}</p>${ojo.map(o=>`<p class="ojo">Ojo: ${o}</p>`).join('')}</div></div>
+  return `<div class="resumen"><div class="pct">${fmt(R.es)} g · ${R.go}<small>esencia · gotas · 30 ml · ${Math.round(R.es/DENS_ESENCIA/30*100)}% esencia</small></div><div><p>${frase(P)}</p>
+    <div class="medidores">${med('Potencia',P.S)}${med('Salida fresca',P.V)}${med('Almizcle',Math.min(1,P.Mx*2))}${med('Riesgo turbio',T)}</div>
+    ${R.fuente?`<span class="fuente">${esc(fuenteTxt(R))}</span>`:''}${ojo.map(o=>`<p class="ojo">Ojo: ${o}</p>`).join('')}</div></div>
   <section class="fila"><span class="label">La receta · ${varios?`${st.n} frascos de ${st.ml} ml (${C.total} ml)`:`frasco de ${st.ml} ml`}${mano?' · ajustada a mano':''}</span>
     <div class="receta"><div>
       <div class="split"><div class="se" style="flex-basis:${C.esMl/C.total*100}%">${Math.round(C.esMl/C.total*100)}%</div><div class="sf" style="flex-basis:${Math.max(.8,C.fijMl/C.total*100)}%"></div><div class="sb" style="flex-basis:${C.baseMl/C.total*100}%">${Math.round(C.baseMl/C.total*100)}%</div></div>
       <div class="nombres"><span>Esencia</span><span>Fijador</span><span>Base</span></div>
       <div class="tres">
         <div><div class="n">${fmt(C.esG)}<small>g</small></div><div class="q"><i style="background:var(--esencia)"></i>Esencia · ${fmt(C.esMl)} ml</div></div>
-        <div><div class="n">${C.gotas}<small>gota${C.gotas==1?'':'s'}</small></div><div class="q"><i style="background:var(--fijador)"></i>Fijador</div></div>
+        <div><div class="n">${C.gotas}<small>${pl(C.gotas,'gota')}</small></div><div class="q"><i style="background:var(--fijador)"></i>Fijador</div></div>
         <div><div class="n">${fmt(C.baseMl)}<small>ml</small></div><div class="q"><i style="background:var(--base)"></i>Base · ${fmt(C.baseG)} g</div></div>
       </div>
+      <div class="ctl" style="margin-top:18px"><span class="label">Esencia que tienes</span>${num('tengo',st.tengo,'g')}</div>
+      <p style="margin:0">Te salen <b>${rinde} ${pl(rinde,'frasco')} de ${st.ml} ml</b>${sobra>=.5?` y sobran ${fmt(sobra)} g`:''}.${rinde>antes?` Con la receta de ${CASA.esencia} g salían ${antes}.`:''}</p>
       <ol class="pasos" style="margin-top:22px">${pasos.map(p=>`<li>${p}</li>`).join('')}</ol>
     </div>
     <div class="ajuste"><span class="label" style="display:block;margin-bottom:12px">Ajustar a mano (por 30 ml)</span>
@@ -346,36 +555,40 @@ function ver(){
       <div class="chips" style="margin:-4px 0 14px">${[9,10,11,12,13,14,15].map(v=>chipT('es',v,es==v)).join('')}</div>
       <div class="ctl"><span class="label">Fijador</span>${num('go',go,'gotas')}</div>
       <div class="chips" style="margin:-4px 0 14px">${[0,1,2,3,4,5].map(v=>chipT('go',v,go==v)).join('')}</div>
-      ${mano?'<button class="btn ghost" data-recomendada>Volver a la recomendada</button>':`<p>Recomendada: ${fmt(R.es)} g y ${R.go} gotas. La de la casa es ${CASA.esencia} g y ${CASA.gotas} gotas.</p>`}
+      ${mano?'<button class="btn ghost" data-recomendada>Volver a la recomendada</button>':`<p>Recomendada: ${fmt(R.es)} g y ${R.go} ${pl(R.go,'gota')}.${R.fuente&&(M.es!=R.es||M.go!=R.go)?` Sin tus pruebas sería ${fmt(M.es)} g y ${M.go}.`:''} La de la casa es ${CASA.esencia} g y ${CASA.gotas} gotas.</p>`}
     </div></div>
     <div class="copiar"><button class="btn ghost" id="copiar">Copiar receta</button><span id="copiado"></span></div>
   </section>
   <section class="fila"><span class="label">Por qué esta receta</span>${porques(k,R,es,go)}</section>
+  <section class="fila"><span class="label">Lo que tiene adentro</span>${materiales(k)}</section>
   <section class="fila"><span class="label">Cómo va a quedar${mano?' (con tu ajuste)':''} · aproximado</span><div class="dos">
-    <div>${barras([['Salida',Res.salida],['Proyección',Res.proy],['Duración',Res.dura]])}
-      ${mano?`<p class="leyenda">Con la recomendada: salida ${nivel(Rec.salida).toLowerCase()}, proyección ${nivel(Rec.proy).toLowerCase()}, duración ${nivel(Rec.dura).toLowerCase()}.</p>`:''}</div>
-    <div><div class="piso">${[['Salida',pi[0]],['Corazón',pi[1]],['Fondo',pi[2]]].map(([l,v])=>`<div><span>${l}</span><div class="trk"><div class="fill" style="width:${v*100}%;background:var(--accent-soft)"></div></div></div>`).join('')}</div>
-      <p class="leyenda">Dónde está el peso del perfume. Mucha salida = se va rápido y no hay que taparla con fijador. Mucho fondo = se fija solo.</p></div>
+    <div>${barras([['Salida',Res.salida],['Expresión',Res.expresion],['Duración',Res.dura]])}
+      <p class="leyenda">Expresión = cuánto se siente alrededor (proyección). Se pierde si te pasas de esencia o de fijador.</p></div>
+    <div><div class="piso">${[['Salida',P.piso[0]],['Corazón',P.piso[1]],['Fondo',P.piso[2]]].map(([l,v])=>`<div><span>${l}</span><div class="trk"><div class="fill" style="width:${v*100}%;background:var(--accent-soft)"></div></div></div>`).join('')}</div>
+      <p class="leyenda">Dónde está el peso del perfume, según los acordes.</p></div>
   </div></section>
+  ${diagnostico(k,R,es,go)}
   <section class="fila"><span class="label">Acordes del PDF y pirámide</span><div class="dos"><div>${colAcordes(k)}</div><div>${notas(k)}</div></div></section>`;
 }
 function lista(){
-  return PERFUMES.filter(x=>(!st.tipo||perfil(x[0]).tipo==st.tipo)&&(st.genero=='todos'||x[3]==st.genero)&&(!st.seccion||x[6]==st.seccion)&&x[0]!=st.a);
+  return PERFUMES.filter(x=>(!st.tipo||(st.tipo=='mios'?!!receta(x[0]).fuente:perfil(x[0]).tipo==st.tipo))&&(st.genero=='todos'||x[3]==st.genero)&&(!st.seccion||x[6]==st.seccion)&&x[0]!=st.a);
 }
 function sugerencias(){
   const chip=(k,v,t)=>`<button class="chip ${st[k]==v?'on':''}" data-filtro="${k}" data-v="${v}">${t}</button>`;
-  const L=lista(),M=60;
+  const L=lista(),M=60,nP=Object.values(PRUEBAS).reduce((a,l)=>a+l.length,0);
   return `<h2>${st.a?'Otros perfumes':'Elige un perfume'}</h2><p class="intro">Toca cualquiera para ver su receta. Debajo de cada uno: gramos de esencia y gotas de fijador para 30 ml.</p>
-    <div class="filtros"><span class="label">Tipo</span>${chip('tipo','','Todos')}${Object.entries(TIPOS).map(([id,t])=>chip('tipo',id,t.n)).join('')}</div>
+    <div class="filtros"><span class="label">Tipo</span>${chip('tipo','','Todos')}${Object.entries(TIPOS).map(([id,t])=>chip('tipo',id,t.n)).join('')}${chip('tipo','mios','Probados y corregidos')}</div>
     <div class="filtros"><span class="label">Género</span>${chip('genero','todos','Todos')}${chip('genero','H','Hombre')}${chip('genero','M','Mujer')}
       <span class="label" style="margin-left:12px">Sección</span>${chip('seccion','','Todas')}${SECCIONES.map(s=>chip('seccion',s.id,s.nombre)).join('')}</div>
-    <div class="sgrid">${L.slice(0,st.todos?9999:M).map(x=>{const k=x[0],R=receta(k);return `<button class="sc" data-elegir="${k}"><span class="im">${img(k)}</span><b>${esc(x[1])}</b><small>${k} · ${esc(x[2])}</small><i>${TIPOS[perfil(k).tipo].n}${R.probado?' · probado':''}</i><em>${fmt(R.es)} g · ${R.go} gota${R.go==1?'':'s'}</em></button>`}).join('')||'<p class="vacio">No hay perfumes con ese filtro.</p>'}</div>
-    ${L.length>M&&!st.todos?`<div class="copiar"><button class="btn ghost" id="todos">Ver los ${L.length}</button></div>`:''}`;
+    <div class="sgrid">${L.slice(0,st.todos?9999:M).map(x=>{const k=x[0],R=receta(k);return `<button class="sc" data-elegir="${k}"><span class="im">${img(k)}</span><b>${esc(x[1])}</b><small>${k} · ${esc(x[2])}</small><i>${TIPOS[perfil(k).tipo].n}${R.fuente?' · '+esc(fuenteTxt(R,1)):''}</i><em>${fmt(R.es)} g · ${R.go} ${pl(R.go,'gota')}</em></button>`}).join('')||'<p class="vacio">No hay perfumes con ese filtro.</p>'}</div>
+    ${L.length>M&&!st.todos?`<div class="copiar"><button class="btn ghost" id="todos">Ver los ${L.length}</button></div>`:''}
+    <div class="copiar"><span class="label">Tus pruebas guardadas: ${nP}</span>${nP?'<button class="btn ghost" id="exportar">Copiar mis pruebas</button>':''}<button class="btn ghost" id="importar">Pegar pruebas</button><span id="msgP"></span></div>
+    <p class="leyenda">Las pruebas se guardan en este aparato. Para pasarlas al celular o a la computadora: «Copiar mis pruebas» aquí y «Pegar pruebas» allá.</p>`;
 }
 function textoReceta(){
   const k=st.a,R=receta(k),es=st.es??R.es,go=st.go??R.go,C=cantidades(es,go,st.ml,st.n);
   return `${BY[k][1]} (${BY[k][2]}) — ${st.n>1?st.n+' frascos de ':''}${st.ml} ml\n`+
-    `• Esencia: ${fmt(C.esG)} g\n• Fijador: ${C.gotas} gota${C.gotas==1?'':'s'}\n• Base: hasta ${fmt(C.pesoTotal)} g en la balanza (~${fmt(C.baseMl)} ml)\n• Reposo: ${R.reposo} días, fresco y oscuro`;
+    `• Esencia: ${fmt(C.esG)} g\n• Fijador: ${C.gotas} ${pl(C.gotas,'gota')}\n• Base: hasta ${fmt(C.pesoTotal)} g en la balanza (~${fmt(C.baseMl)} ml)\n• Reposo: ${R.reposo} días, fresco y oscuro`+(R.fuente?`\n• ${fuenteTxt(R)}`:'');
 }
 function pintar(){
   $('#slotA').innerHTML=st.a?elegido(st.a):picker();
@@ -383,33 +596,53 @@ function pintar(){
   $('#comp').innerHTML=st.a?ver():'';
   $('#sug').innerHTML=sugerencias();
 }
+const repintar=()=>{const y=scrollY;pintar();scrollTo(0,y)};
 // Cambiar un número (con − / + o escrito).
-const LIM={ml:[1,500,1],n:[1,200,1],es:[5,25,.5],go:[0,20,1]};
+const LIM={ml:[1,500,1],n:[1,200,1],es:[5,25,.5],go:[0,20,1],tengo:[1,5000,1],pes:[5,25,.5],pgo:[0,20,1],pdias:[0,365,1]};
+const DEL_PERFUME=['es','go','pes','pgo','pdias'];
 function poner(id,v){
-  const [a,b,p]=LIM[id];v=String(v).trim().replace(',','.');v=v===''?NaN:Number(v);if(!isFinite(v)){const y=scrollY;pintar();scrollTo(0,y);return}
-  v=cl(Math.round(v/p)*p,a,b);
-  if(id=='es'||id=='go'){if(!st.a)return;st[id]=v}else st[id]=v;
-  const y=scrollY;pintar();scrollTo(0,y);
+  const [a,b,p]=LIM[id];v=String(v).trim().replace(',','.');v=v===''?NaN:Number(v);
+  if(isFinite(v)){v=cl(Math.round(v/p)*p,a,b);if(!DEL_PERFUME.includes(id)||st.a)st[id]=v;if(id=='pes'||id=='pgo'||id=='pdias')st.msg=''}
+  repintar();
 }
-const actual=id=>{if(id=='es'||id=='go'){const R=receta(st.a);return st[id]??R[id]}return st[id]};
+function actual(id){
+  if(!st.a||!DEL_PERFUME.includes(id))return st[id];
+  const R=receta(st.a),es=st.es??R.es,go=st.go??R.go;
+  return st[id]??{es,go,pes:es,pgo:go,pdias:R.reposo}[id];
+}
+async function copiar(t){try{await navigator.clipboard.writeText(t)}catch(_){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}}
 document.addEventListener('input',e=>{const i=e.target.closest('.pick input');if(i)opciones(i.value)});
 document.addEventListener('change',e=>{const i=e.target.closest('[data-num]');if(i)poner(i.dataset.num,i.value)});
 document.addEventListener('keydown',e=>{const i=e.target.closest('[data-num]');if(i&&e.key=='Enter')i.blur()});
 document.addEventListener('focusin',e=>{const i=e.target.closest('[data-num]');if(i)i.select()});
 document.addEventListener('click',async e=>{
   const el=e.target.closest('[data-elegir]');
-  if(el){st.a=el.dataset.elegir;st.es=st.go=null;pintar();$('.resumen').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(el){st.a=el.dataset.elegir;st.es=st.go=st.pes=st.pgo=st.pdias=null;st.sint=[];st.msg='';pintar();$('.resumen').scrollIntoView({behavior:'smooth',block:'start'});return}
   const m=e.target.closest('[data-mas]');if(m){const id=m.dataset.mas;poner(id,actual(id)+LIM[id][2]*(+m.dataset.d));return}
   const ml=e.target.closest('[data-ml]');if(ml){poner('ml',ml.dataset.ml);return}
   const ce=e.target.closest('[data-es]');if(ce){poner('es',ce.dataset.es);return}
   const cg=e.target.closest('[data-go]');if(cg){poner('go',cg.dataset.go);return}
-  if(e.target.closest('[data-recomendada]')){st.es=st.go=null;const y=scrollY;pintar();scrollTo(0,y);return}
-  const q=e.target.closest('[data-quitar]');if(q){st.a='';st.es=st.go=null;pintar();return}
-  const f=e.target.closest('[data-filtro]');if(f){st[f.dataset.filtro]=f.dataset.v;st.todos=false;const y=scrollY;pintar();scrollTo(0,y);return}
-  if(e.target.closest('#todos')){st.todos=true;const y=scrollY;pintar();scrollTo(0,y);return}
-  if(e.target.closest('#copiar')){const t=textoReceta();
-    try{await navigator.clipboard.writeText(t)}catch(_){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}
-    $('#copiado').textContent='Copiada.';return}
+  const si=e.target.closest('[data-sint]');if(si){const id=si.dataset.sint;st.msg='';
+    if(st.sint.includes(id))st.sint=st.sint.filter(x=>x!=id);else st.sint=id=='bien'?['bien']:st.sint.filter(x=>x!='bien').concat(id);repintar();return}
+  if(e.target.closest('[data-guardar]')){const k=st.a,R=receta(k),es=st.es??R.es,go=st.go??R.go;
+    const pes=st.pes??es,pgo=st.pgo??go,pd=st.pdias??R.reposo,D=diagnosticar(k,pes,pgo,pd,st.sint);
+    (PRUEBAS[k]=PRUEBAS[k]||[]).push({f:new Date().toISOString().slice(0,10),es:pes,go:pgo,dias:pd,s:st.sint.slice(),nes:D.es,ngo:D.go});guardar();
+    st.sint=[];st.es=st.go=st.pes=st.pgo=st.pdias=null;st.msg=`Guardada. Desde ahora la receta de este perfume es ${fmt(D.es)} g y ${D.go} ${pl(D.go,'gota')}, y los que se le parecen se corrigen igual.`;
+    pintar();$('.resumen').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const bo=e.target.closest('[data-borrar]');if(bo){const [k,i]=bo.dataset.borrar.split('|');
+    if(confirm('¿Borrar esta prueba?')){PRUEBAS[k].splice(+i,1);if(!PRUEBAS[k].length)delete PRUEBAS[k];guardar();repintar()}return}
+  if(e.target.closest('[data-recomendada]')){st.es=st.go=null;repintar();return}
+  const q=e.target.closest('[data-quitar]');if(q){st.a='';st.es=st.go=st.pes=st.pgo=st.pdias=null;st.sint=[];st.msg='';pintar();return}
+  const f=e.target.closest('[data-filtro]');if(f){st[f.dataset.filtro]=f.dataset.v;st.todos=false;repintar();return}
+  if(e.target.closest('#todos')){st.todos=true;repintar();return}
+  if(e.target.closest('#copiar')){await copiar(textoReceta());$('#copiado').textContent='Copiada.';return}
+  if(e.target.closest('#exportar')){await copiar('ARPEGGIO-PRUEBAS '+JSON.stringify(PRUEBAS));$('#msgP').textContent='Copiadas. Pégalas en el otro aparato o mándamelas para dejarlas fijas en la app.';return}
+  if(e.target.closest('#importar')){const t=prompt('Pega aquí las pruebas que copiaste:');if(!t)return;
+    try{const d=JSON.parse(t.replace(/^\s*ARPEGGIO-PRUEBAS\s*/,''));let n=0;
+      for(const k in d)if(BY[k]&&Array.isArray(d[k])){const ya=new Set((PRUEBAS[k]||[]).map(p=>JSON.stringify(p)));
+        d[k].forEach(p=>{if(p&&p.f&&p.nes!=null&&!ya.has(JSON.stringify(p))){(PRUEBAS[k]=PRUEBAS[k]||[]).push(p);n++}});PRUEBAS[k]?.sort((a,b)=>a.f<b.f?-1:1)}
+      guardar();repintar();$('#msgP').textContent=`Listo: ${n} ${n==1?'prueba nueva':'pruebas nuevas'}.`}catch(_){$('#msgP').textContent='Eso no se pudo leer. Copia otra vez desde «Copiar mis pruebas».'}
+    return}
   if(!e.target.closest('.pick'))$$('.opts').forEach(o=>o.classList.remove('on'));
 });
 pintar();
